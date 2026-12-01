@@ -1,334 +1,1982 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="id" class="scroll-smooth">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>CV - REIZAL UBAIDILLAH</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['Inter', 'sans-serif'],
-                        display: ['Plus Jakarta Sans', 'sans-serif'],
-                    }
-                }
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Reizal Ubaidillah | Web App & AI Workflow Developer</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            brand: {
+              50: '#ecfdf5',
+              100: '#d1fae5',
+              200: '#a7f3d0',
+              400: '#34d399',
+              500: '#10b981',
+              600: '#059669',
+              700: '#047857',
+              900: '#064e3b',
             }
+          }
         }
-    </script>
-    <style>
-        body {
-            background-color: #e2e8f0;
-            color: #1e293b;
-            -webkit-font-smoothing: antialiased;
-        }
-        .a4-sheet {
-            width: 100%;
-            max-width: 210mm;
-            min-height: 297mm;
-            background: #ffffff;
-            margin: 0 auto;
-            box-shadow: 0 20px 45px -12px rgba(15, 23, 42, 0.22);
-        }
-        @page {
-            size: A4 portrait;
-            margin: 10mm 12mm;
-        }
-        @media print {
-            body { background: #ffffff !important; margin: 0 !important; padding: 0 !important; }
-            .no-print { display: none !important; }
-            .a4-sheet {
-                width: 100% !important;
-                max-width: 100% !important;
-                min-height: 297mm !important;
-                margin: 0 !important;
-                box-shadow: none !important;
-            }
-            * {
-                -webkit-print-color-adjust: exact !important;
-                print-color-adjust: exact !important;
-            }
-        }
-    </style>
+      }
+    };
+  </script>
+  <style>
+    .bg-grid-pattern {
+      background-image: radial-gradient(rgba(15, 23, 42, 0.08) 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-in {
+      animation: fadeIn 0.25s ease-out forwards;
+    }
+  </style>
 </head>
-<body class="py-6 sm:py-10 px-3 sm:px-0">
-    <div class="no-print fixed bottom-5 right-5 z-50 flex items-center gap-2">
-        <div class="inline-flex rounded-full bg-slate-900 p-1 border border-slate-700 shadow-xl" role="group" aria-label="Pilih Bahasa CV">
-            <button type="button" id="btn-web-id" onclick="switchWebLang('id')"
-                class="px-3 py-1.5 rounded-full text-xs font-extrabold bg-emerald-500 text-slate-950 transition-all cursor-pointer">
-                ID
-            </button>
-            <button type="button" id="btn-web-en" onclick="switchWebLang('en')"
-                class="px-3 py-1.5 rounded-full text-xs font-extrabold text-slate-300 hover:text-white transition-all cursor-pointer">
-                EN
-            </button>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased selection:bg-brand-600 selection:text-white overflow-x-hidden">
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container" class="fixed top-5 right-5 z-[60] flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- NAVBAR -->
+  <header class="sticky top-0 z-40 bg-white/85 backdrop-blur-md border-b border-slate-200/80">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+      <a href="#" class="flex items-center gap-2.5 group">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-brand-600 to-emerald-700 text-white font-extrabold text-sm flex items-center justify-center shadow-sm group-hover:scale-105 transition-transform">
+          RU
         </div>
-        <button type="button" onclick="window.print()"
-            class="px-4 py-2.5 rounded-full bg-slate-900 hover:bg-emerald-600 text-white text-xs font-bold shadow-xl transition-all flex items-center gap-2 cursor-pointer">
-            <span>🖨️ Cetak / Simpan PDF</span>
+        <div>
+          <div class="text-sm font-extrabold text-slate-900 leading-none">Reizal Ubaidillah</div>
+          <div class="text-[11px] text-slate-500 font-medium mt-0.5">Web App &amp; AI Developer</div>
+        </div>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-1 bg-slate-100/90 p-1 rounded-2xl border border-slate-200/60">
+        <a href="#studi-kasus" class="px-3.5 py-1.5 rounded-xl text-xs font-semibold text-slate-600 hover:text-slate-900 hover:bg-white transition-all">Studi Kasus</a>
+        <a href="#sandbox-demo" class="px-3.5 py-1.5 rounded-xl text-xs font-semibold text-slate-600 hover:text-slate-900 hover:bg-white transition-all">Demo Live</a>
+        <a href="#layanan" class="px-3.5 py-1.5 rounded-xl text-xs font-semibold text-slate-600 hover:text-slate-900 hover:bg-white transition-all">Layanan</a>
+        <a href="#tentang" class="px-3.5 py-1.5 rounded-xl text-xs font-semibold text-slate-600 hover:text-slate-900 hover:bg-white transition-all">Tentang &amp; Bio</a>
+      </nav>
+
+      <div class="flex items-center gap-2">
+        <a href="cv.html" class="cv-link px-3.5 py-2 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-xs font-semibold transition-all inline-flex items-center gap-1.5">
+          <i class="fa-regular fa-file-lines text-brand-600"></i>
+          <span>Halaman CV</span>
+        </a>
+        <a href="https://wa.me/6281234567890" target="_blank" rel="noopener noreferrer" class="wa-link px-4 py-2 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-bold shadow-sm transition-all inline-flex items-center gap-1.5">
+          <i class="fa-brands fa-whatsapp text-sm"></i>
+          <span>Konsultasi</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO SECTION -->
+  <section class="relative bg-grid-pattern border-b border-slate-200/80 overflow-hidden">
+    <div class="absolute -top-24 -left-24 w-80 h-80 bg-brand-400/20 rounded-full blur-3xl pointer-events-none"></div>
+    <div class="absolute top-1/2 -right-24 w-80 h-80 bg-emerald-400/15 rounded-full blur-3xl pointer-events-none"></div>
+
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-12 sm:py-16 lg:py-20 relative z-10">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+        <!-- Left Content -->
+        <div class="lg:col-span-7 space-y-6">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-slate-200 shadow-2xs text-xs font-semibold text-slate-700">
+            <span class="w-2 h-2 rounded-full bg-brand-500 animate-pulse"></span>
+            <span>Tersedia untuk Proyek Freelance &amp; Kustom Sistem • Kab. Bandung &amp; Remote</span>
+          </div>
+
+          <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-900 tracking-tight leading-[1.15]">
+            Bangun Aplikasi Web Bisnis &amp; <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-600 to-emerald-600">Otomasi AI Praktis</span> Tanpa Biaya Server Mahal.
+          </h1>
+
+          <p class="text-sm sm:text-base text-slate-600 leading-relaxed max-w-2xl">
+            Saya membantu UMKM, butik, kreator konten, dan instansi membangun sistem kasir (POS), manajemen stok terintegrasi <strong>Google Sheets &amp; Apps Script</strong>, hingga alur produksi konten berbasis <strong>Google AI Studio &amp; Google Flow</strong> yang siap pakai.
+          </p>
+
+          <div class="flex flex-wrap items-center gap-3 pt-1">
+            <a href="https://wa.me/6281234567890" target="_blank" rel="noopener noreferrer" class="wa-link px-6 py-3.5 rounded-2xl bg-slate-900 hover:bg-slate-800 text-white text-xs sm:text-sm font-bold shadow-lg shadow-slate-900/10 transition-all inline-flex items-center gap-2">
+              <i class="fa-brands fa-whatsapp text-brand-400 text-base"></i>
+              <span>Diskusi Kebutuhan Aplikasi</span>
+            </a>
+            <a href="#studi-kasus" class="px-5 py-3.5 rounded-2xl bg-white hover:bg-slate-50 text-slate-800 border border-slate-200 text-xs sm:text-sm font-bold transition-all inline-flex items-center gap-2">
+              <span>Lihat Studi Kasus</span>
+              <i class="fa-solid fa-arrow-down text-xs text-slate-400"></i>
+            </a>
+          </div>
+
+          <div class="grid grid-cols-3 gap-4 pt-4 border-t border-slate-200/80 max-w-lg">
+            <div>
+              <div class="text-xl sm:text-2xl font-extrabold text-slate-900">100%</div>
+              <div class="text-[11px] sm:text-xs text-slate-500">Sinkron Google Sheets</div>
+            </div>
+            <div>
+              <div class="text-xl sm:text-2xl font-extrabold text-slate-900">Rp 0</div>
+              <div class="text-[11px] sm:text-xs text-slate-500">Biaya Sewa Database Bulanan</div>
+            </div>
+            <div>
+              <div class="text-xl sm:text-2xl font-extrabold text-slate-900">24/7</div>
+              <div class="text-[11px] sm:text-xs text-slate-500">Akses dari HP &amp; Laptop</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Profile Card -->
+        <div class="lg:col-span-5">
+          <div class="bg-white/95 backdrop-blur-md rounded-3xl border border-slate-200/90 shadow-xl overflow-hidden">
+            <div class="bg-slate-900 px-5 py-3 flex items-center justify-between">
+              <div class="flex items-center gap-1.5">
+                <span class="w-2.5 h-2.5 rounded-full bg-rose-500"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
+              </div>
+              <span class="text-[11px] font-mono text-slate-400">developer_profile.json</span>
+            </div>
+
+            <div class="p-6 space-y-5">
+              <div class="flex items-center gap-4">
+                <!-- Photo Frame -->
+                <div class="relative w-20 h-20 sm:w-24 sm:h-24 rounded-2xl bg-gradient-to-br from-brand-600 to-emerald-700 overflow-hidden shrink-0 shadow-md border-2 border-white ring-1 ring-slate-200">
+                  <div id="profile-photo-placeholder" class="w-full h-full flex flex-col items-center justify-center text-white">
+                    <span class="text-2xl font-extrabold tracking-tight">RU</span>
+                    <span class="text-[9px] font-mono opacity-80">PHOTO</span>
+                  </div>
+                  <img id="profile-photo-img" src="" alt="Foto Profil Reizal Ubaidillah" class="hidden w-full h-full object-cover origin-center transition-transform duration-150" />
+
+                  <!-- Owner-Only Photo Upload Button -->
+                  <label for="profile-photo-input" title="Ganti Foto Profil" class="owner-only hidden absolute bottom-1 right-1 w-7 h-7 rounded-lg bg-slate-900/85 hover:bg-slate-900 text-white flex items-center justify-center cursor-pointer shadow text-xs">
+                    <i class="fa-solid fa-camera"></i>
+                  </label>
+                  <input type="file" id="profile-photo-input" accept="image/*" onchange="handlePhotoUpload(event)" class="hidden" />
+                </div>
+
+                <div class="min-w-0">
+                  <h2 class="text-lg sm:text-xl font-extrabold text-slate-900 truncate">Reizal Ubaidillah</h2>
+                  <p class="text-xs sm:text-sm font-semibold text-brand-700">Custom Web App &amp; AI Specialist</p>
+                  <p class="text-xs text-slate-500 mt-1 flex items-center gap-1.5">
+                    <i class="fa-solid fa-location-dot text-rose-500"></i>
+                    <span>Kabupaten Bandung, Jawa Barat</span>
+                  </p>
+                  <button type="button" id="adjust-photo-btn" onclick="openPhotoAdjustModal()" class="owner-only hidden mt-2 px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-[11px] font-semibold inline-flex items-center gap-1">
+                    <i class="fa-solid fa-crop-simple text-brand-600"></i>
+                    <span>Atur Posisi Foto</span>
+                  </button>
+                </div>
+              </div>
+
+              <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200/70 space-y-2 text-xs">
+                <div class="flex items-center justify-between">
+                  <span class="text-slate-500 font-medium">Fokus Utama</span>
+                  <span class="font-bold text-slate-800">POS, Sheets DB &amp; AI Workflow</span>
+                </div>
+                <div class="flex items-center justify-between">
+                  <span class="text-slate-500 font-medium">Integrasi</span>
+                  <span class="font-mono text-[11px] font-semibold text-brand-700">Apps Script • Gemini • Flow</span>
+                </div>
+                <div class="flex items-center justify-between">
+                  <span class="text-slate-500 font-medium">Email</span>
+                  <a id="display-email" href="mailto:reizal.ubaidillah@email.com" class="font-semibold text-slate-800 hover:text-brand-600 truncate max-w-[190px]">reizal.ubaidillah@email.com</a>
+                </div>
+              </div>
+
+              <div class="flex items-center gap-2">
+                <a href="cv.html" class="cv-link flex-1 py-2.5 px-4 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold text-center transition-colors">
+                  Buka CV Lengkap
+                </a>
+                <a href="https://wa.me/6281234567890" target="_blank" rel="noopener noreferrer" class="wa-link flex-1 py-2.5 px-4 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-bold text-center shadow-sm transition-colors">
+                  Chat WhatsApp
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CASE STUDIES SECTION -->
+  <section id="studi-kasus" class="max-w-6xl mx-auto px-4 sm:px-6 py-14 sm:py-20 space-y-8">
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+      <div class="space-y-2">
+        <span class="text-xs font-bold uppercase tracking-wider text-brand-600">Portofolio &amp; Studi Kasus</span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">Sistem Nyata yang Telah Dibangun</h2>
+        <p class="text-sm text-slate-600 max-w-2xl">
+          Setiap solusi dirancang spesifik mengikuti alur kerja pengguna—ringan diakses dari ponsel, minim perawatan, dan langsung siap dipakai operasional harian.
+        </p>
+      </div>
+
+      <!-- Category Filter Tabs -->
+      <div class="flex flex-wrap items-center gap-2" id="project-filters">
+        <button onclick="filterProjects('all')" data-filter="all" class="filter-btn active px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-900 text-white transition-all">
+          Semua (4)
         </button>
+        <button onclick="filterProjects('bisnis')" data-filter="bisnis" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white text-slate-600 hover:bg-slate-100 border border-slate-200 transition-all">
+          Bisnis &amp; POS
+        </button>
+        <button onclick="filterProjects('ai')" data-filter="ai" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white text-slate-600 hover:bg-slate-100 border border-slate-200 transition-all">
+          AI &amp; Konten
+        </button>
+        <button onclick="filterProjects('edukasi')" data-filter="edukasi" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white text-slate-600 hover:bg-slate-100 border border-slate-200 transition-all">
+          Edukasi &amp; CAT
+        </button>
+        <button onclick="openAddProjectModal()" class="owner-only hidden px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-brand-600 hover:bg-brand-700 text-white shadow-sm transition-all inline-flex items-center gap-1.5">
+          <i class="fa-solid fa-plus"></i> <span>Tambah Proyek + AI</span>
+        </button>
+      </div>
     </div>
 
-    <main id="cv-view-id" class="a4-sheet overflow-hidden ">
-        
-                    <div class="p-8 space-y-4 font-sans text-slate-900">
-                        <header class="text-center border-b-2 border-slate-900 pb-3">
-                            <h1 onclick="handleSecretAdminTrigger()" class="font-display font-extrabold text-2xl tracking-wide uppercase cursor-pointer">REIZAL UBAIDILLAH</h1>
-                            <p class="text-xs font-semibold text-slate-700 mt-0.5">Business Systems &amp; AI App Developer | Administrasi Gudang, Operasional &amp; Entri Data</p>
-                            <p class="text-[10.5px] text-slate-600 mt-1.5">Kabupaten Bandung, Jawa Barat &nbsp;•&nbsp; +62 882-9999-2225 &nbsp;•&nbsp; reizalkkbe98@gmail.com &nbsp;•&nbsp; . &nbsp;•&nbsp; https://reizalkkbe98-spec.github.io/portofolio-reizal/</p>
-                        </header>
-                        <section>
-                            <h2 class="font-bold text-xs uppercase tracking-wider border-b border-slate-400 pb-0.5 mb-1.5">RINGKASAN PROFIL</h2>
-                            <p class="text-[11.5px] leading-relaxed text-slate-800">Profesional dengan pengalaman 3+ tahun di administrasi gudang, operasional, entri &amp; verifikasi data (mengolah 1.500+ dokumen pertanahan ATR/BPN dengan tingkat kesalahan &lt;1%), serta pengembangan aplikasi web kustom berbasis Google AI Studio, Google Apps Script, dan Google Sheets. Berpengalaman mengelola Warehouse Management System (WMS), Purchase Order (PO), surat jalan, hingga membangun sistem POS &amp; otomasi AI.</p>
-                        </section>
-                        <section>
-                            <h2 class="font-bold text-xs uppercase tracking-wider border-b border-slate-400 pb-0.5 mb-2">PENGALAMAN KERJA &amp; PENGEMBANGAN SISTEM</h2>
-                            
-                <div class="mb-3.5 last:mb-0">
-                    <div class="flex flex-wrap items-baseline justify-between gap-1">
-                        <h3 class="font-display font-bold text-[13px] text-slate-900">Staf Admin Gudang</h3>
-                        <span class="text-[11px] font-semibold text-slate-700">Apr 2026 – Okt 2026</span>
-                    </div>
-                    <p class="text-[11.5px] font-medium text-slate-500 mb-1">CV Kurnia Multi Kreasindo • Kabupaten Bandung</p>
-                    <ul class="list-disc pl-4 space-y-1 text-[11.5px] leading-relaxed text-slate-800">
-                        <li>Mengelola data produksi dari proses rajut hingga kain jadi, memantau status Purchase Order (PO) berjalan, serta melaporkan pembaruan stok secara berkala.</li><li>Mencatat penerimaan barang dari supplier, memverifikasi kesesuaian dokumen, dan menyiapkan surat jalan penjualan serta kirim celup.</li>
-                    </ul>
-                </div>
-            
-                <div class="mb-3.5 last:mb-0">
-                    <div class="flex flex-wrap items-baseline justify-between gap-1">
-                        <h3 class="font-display font-bold text-[13px] text-slate-900">Admin Operasional</h3>
-                        <span class="text-[11px] font-semibold text-slate-700">Okt 2025 – Mar 2026</span>
-                    </div>
-                    <p class="text-[11.5px] font-medium text-slate-500 mb-1">PT Makmur Jaya Distribusindo (Gudang Kaca Mobil)</p>
-                    <ul class="list-disc pl-4 space-y-1 text-[11.5px] leading-relaxed text-slate-800">
-                        <li>Membagi, menginput, memantau, dan mengevaluasi tugas harian teknisi/PIC lapangan ke dalam data kerja operasional.</li><li>Mengelola logistik serta inventaris kerja teknisi dan berkoordinasi lintas divisi untuk kelancaran operasional harian.</li>
-                    </ul>
-                </div>
-            
-                <div class="mb-3.5 last:mb-0">
-                    <div class="flex flex-wrap items-baseline justify-between gap-1">
-                        <h3 class="font-display font-bold text-[13px] text-slate-900">Pengembang Sistem Bisnis &amp; Aplikasi AI (Proyek Mandiri)</h3>
-                        <span class="text-[11px] font-semibold text-slate-700">2025 – Sekarang</span>
-                    </div>
-                    <p class="text-[11.5px] font-medium text-slate-500 mb-1">Butik Ryani POS, AI Production Studio &amp; Simulasi CAT CPNS</p>
-                    <ul class="list-disc pl-4 space-y-1 text-[11.5px] leading-relaxed text-slate-800">
-                        <li>Membangun sistem POS &amp; inventaris multi-channel (gudang, konsinyasi mitra, auto-return event, struk termal 58/80mm &amp; PDF) terintegrasi Google Sheets via Apps Script.</li><li>Mengembangkan AI Animation Production Orchestrator (ElevenLabs &amp; Claude), Fashion Lookbook Generator (Google Flow), serta platform Simulasi CAT CPNS.</li>
-                    </ul>
-                </div>
-            
-                <div class="mb-3.5 last:mb-0">
-                    <div class="flex flex-wrap items-baseline justify-between gap-1">
-                        <h3 class="font-display font-bold text-[13px] text-slate-900">Staf Administrasi &amp; Verifikasi Data</h3>
-                        <span class="text-[11px] font-semibold text-slate-700">2021 – 2024</span>
-                    </div>
-                    <p class="text-[11.5px] font-medium text-slate-500 mb-1">Puldatan ATR/BPN Kabupaten Bandung</p>
-                    <ul class="list-disc pl-4 space-y-1 text-[11.5px] leading-relaxed text-slate-800">
-                        <li>Menginput dan memverifikasi awal lebih dari 1.500 dokumen pertanahan untuk penerbitan Sertifikat Hak Milik melalui aplikasi resmi ATR/BPN dengan tingkat kesalahan &lt;1%.</li><li>Menyusun laporan berkala, melakukan backup data rutin, serta menjaga kerahasiaan dokumen bersama tim lapangan.</li>
-                    </ul>
-                </div>
-            
-                <div class="mb-3.5 last:mb-0">
-                    <div class="flex flex-wrap items-baseline justify-between gap-1">
-                        <h3 class="font-display font-bold text-[13px] text-slate-900">Instruktur Komputer</h3>
-                        <span class="text-[11px] font-semibold text-slate-700">2019 – 2020</span>
-                    </div>
-                    <p class="text-[11.5px] font-medium text-slate-500 mb-1">SMKN 3 Baleendah • Kabupaten Bandung</p>
-                    <ul class="list-disc pl-4 space-y-1 text-[11.5px] leading-relaxed text-slate-800">
-                        <li>Mengajar Microsoft Office sesuai kurikulum sekolah dan membimbing praktik komputer siswa secara langsung.</li>
-                    </ul>
-                </div>
-            
-                        </section>
-                        <section>
-                            <h2 class="font-bold text-xs uppercase tracking-wider border-b border-slate-400 pb-0.5 mb-1.5">KOMPETENSI TEKNIS &amp; OPERASIONAL</h2>
-                            
-                <div class="mb-2.5 last:mb-0">
-                    <p class="text-[11.5px] font-bold text-slate-900">Administrasi Gudang &amp; Operasional</p>
-                    <p class="text-[11px] text-slate-600 leading-snug">Warehouse Management System (WMS), Manajemen Stok, Purchase Order (PO), Surat Jalan, Entri &amp; Verifikasi Data, Backup Data, Pelaporan</p>
-                </div>
-            
-                <div class="mb-2.5 last:mb-0">
-                    <p class="text-[11.5px] font-bold text-slate-900">Pengembangan Aplikasi &amp; Otomasi</p>
-                    <p class="text-[11px] text-slate-600 leading-snug">Google AI Studio, Google Apps Script, Google Sheets Database, Google Form, Kodular, HTML5/Tailwind CSS, Modern JavaScript</p>
-                </div>
-            
-                <div class="mb-2.5 last:mb-0">
-                    <p class="text-[11.5px] font-bold text-slate-900">Perkantoran &amp; Orkestrasi AI</p>
-                    <p class="text-[11px] text-slate-600 leading-snug">Microsoft Office &amp; Excel (Lanjutan), Akuntansi &amp; Pembukuan, Google Flow, ElevenLabs, Claude Production Pipeline</p>
-                </div>
-            
-                        </section>
-                        <div class="grid grid-cols-2 gap-6 pt-1">
-                            <section>
-                                <h2 class="font-bold text-xs uppercase tracking-wider border-b border-slate-400 pb-0.5 mb-1.5">PENDIDIKAN</h2>
-                                
-                <div class="mb-2 last:mb-0">
-                    <p class="text-[12px] font-bold text-slate-900">S1 Ilmu Administrasi Negara</p>
-                    <p class="text-[11px] text-slate-600"><span>Universitas Terbuka</span> (<span>2023 – Sekarang</span>)</p>
-                </div>
-            
-                <div class="mb-2 last:mb-0">
-                    <p class="text-[12px] font-bold text-slate-900">SMK — Jurusan Akuntansi</p>
-                    <p class="text-[11px] text-slate-600"><span>SMKN 3 Baleendah</span> (<span>2013 – 2016</span>)</p>
-                </div>
-            
-                            </section>
-                            <section>
-                                <h2 class="font-bold text-xs uppercase tracking-wider border-b border-slate-400 pb-0.5 mb-1.5">PENCAPAIAN &amp; SERTIFIKASI</h2>
-                                
-                <ul class="list-disc pl-4 space-y-1 text-[11px] text-slate-700 leading-snug">
-                    <li>Mengolah dan memverifikasi &gt;1.500 dokumen pertanahan ATR/BPN Kabupaten Bandung dengan tingkat kesalahan di bawah 1%.</li><li></li>
-                </ul>
-            
-                            </section>
-                        </div>
-                    </div>
-                
-    </main>
+    <!-- Case Study Cards Grid -->
+    <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6"></div>
+  </section>
 
-    <main id="cv-view-en" class="a4-sheet overflow-hidden hidden">
-        
-                    <div class="p-8 space-y-4 font-sans text-slate-900">
-                        <header class="text-center border-b-2 border-slate-900 pb-3">
-                            <h1 onclick="handleSecretAdminTrigger()" class="font-display font-extrabold text-2xl tracking-wide uppercase cursor-pointer">REIZAL UBAIDILLAH</h1>
-                            <p class="text-xs font-semibold text-slate-700 mt-0.5">Business Systems &amp; AI App Developer | Warehouse Administration, Operations &amp; Data Entry</p>
-                            <p class="text-[10.5px] text-slate-600 mt-1.5">Kabupaten Bandung, Jawa Barat &nbsp;•&nbsp; +62 882-9999-2225 &nbsp;•&nbsp; reizalkkbe98@gmail.com &nbsp;•&nbsp; . &nbsp;•&nbsp; https://reizalkkbe98-spec.github.io/portofolio-reizal/</p>
-                        </header>
-                        <section>
-                            <h2 class="font-bold text-xs uppercase tracking-wider border-b border-slate-400 pb-0.5 mb-1.5">PROFESSIONAL SUMMARY</h2>
-                            <p class="text-[11.5px] leading-relaxed text-slate-800">Operations &amp; Warehouse Administration specialist with 3+ years of experience in data entry, document verification (processed 1,500+ ATR/BPN land records with &lt;1% error rate), inventory control, Purchase Orders (PO), and delivery notes, combined with custom web app development using Google AI Studio, Google Apps Script, and Google Sheets.</p>
-                        </section>
-                        <section>
-                            <h2 class="font-bold text-xs uppercase tracking-wider border-b border-slate-400 pb-0.5 mb-2">WORK EXPERIENCE &amp; SYSTEM DEVELOPMENT</h2>
-                            
-                <div class="mb-3.5 last:mb-0">
-                    <div class="flex flex-wrap items-baseline justify-between gap-1">
-                        <h3 class="font-display font-bold text-[13px] text-slate-900">Warehouse Administration Staff</h3>
-                        <span class="text-[11px] font-semibold text-slate-700">Apr 2026 – Oct 2026</span>
-                    </div>
-                    <p class="text-[11.5px] font-medium text-slate-500 mb-1">CV Kurnia Multi Kreasindo • Bandung Regency</p>
-                    <ul class="list-disc pl-4 space-y-1 text-[11.5px] leading-relaxed text-slate-800">
-                        <li>Managed production records from knitting to finished fabric, tracked active Purchase Orders (PO), and delivered periodic stock reports.</li><li>Recorded incoming supplier goods, verified supporting documents, and issued sales and dyeing delivery notes.</li>
-                    </ul>
-                </div>
-            
-                <div class="mb-3.5 last:mb-0">
-                    <div class="flex flex-wrap items-baseline justify-between gap-1">
-                        <h3 class="font-display font-bold text-[13px] text-slate-900">Operations Administrator</h3>
-                        <span class="text-[11px] font-semibold text-slate-700">Oct 2025 – Mar 2026</span>
-                    </div>
-                    <p class="text-[11.5px] font-medium text-slate-500 mb-1">PT Makmur Jaya Distribusindo (Automotive Glass Warehouse)</p>
-                    <ul class="list-disc pl-4 space-y-1 text-[11.5px] leading-relaxed text-slate-800">
-                        <li>Assigned, logged, monitored, and evaluated daily tasks for field technicians/PICs within operational tracking records.</li><li>Managed field technician logistics and equipment inventory while coordinating across divisions for smooth daily operations.</li>
-                    </ul>
-                </div>
-            
-                <div class="mb-3.5 last:mb-0">
-                    <div class="flex flex-wrap items-baseline justify-between gap-1">
-                        <h3 class="font-display font-bold text-[13px] text-slate-900">Business Systems &amp; AI App Developer (Independent Projects)</h3>
-                        <span class="text-[11px] font-semibold text-slate-700">2025 – Present</span>
-                    </div>
-                    <p class="text-[11.5px] font-medium text-slate-500 mb-1">Butik Ryani POS, AI Production Studio &amp; CAT CPNS Platform</p>
-                    <ul class="list-disc pl-4 space-y-1 text-[11.5px] leading-relaxed text-slate-800">
-                        <li>Built a multi-channel POS &amp; inventory system (warehouse, consignment, event auto-return, 58/80mm thermal receipts &amp; PDF) synced via Google Sheets &amp; Apps Script.</li><li>Developed an AI Animation Production Orchestrator (ElevenLabs &amp; Claude), Fashion Lookbook Generator (Google Flow), and CAT CPNS exam simulator.</li>
-                    </ul>
-                </div>
-            
-                <div class="mb-3.5 last:mb-0">
-                    <div class="flex flex-wrap items-baseline justify-between gap-1">
-                        <h3 class="font-display font-bold text-[13px] text-slate-900">Administration &amp; Data Verification Staff</h3>
-                        <span class="text-[11px] font-semibold text-slate-700">2021 – 2024</span>
-                    </div>
-                    <p class="text-[11.5px] font-medium text-slate-500 mb-1">Puldatan ATR/BPN Bandung Regency</p>
-                    <ul class="list-disc pl-4 space-y-1 text-[11.5px] leading-relaxed text-slate-800">
-                        <li>Entered and verified 1,500+ land registration records for Certificate of Ownership issuance in official ATR/BPN systems with a &lt;1% error rate.</li><li>Compiled periodic reports, executed routine data backups, and maintained strict data confidentiality with field teams.</li>
-                    </ul>
-                </div>
-            
-                <div class="mb-3.5 last:mb-0">
-                    <div class="flex flex-wrap items-baseline justify-between gap-1">
-                        <h3 class="font-display font-bold text-[13px] text-slate-900">Computer Instructor</h3>
-                        <span class="text-[11px] font-semibold text-slate-700">2019 – 2020</span>
-                    </div>
-                    <p class="text-[11.5px] font-medium text-slate-500 mb-1">SMKN 3 Baleendah • Bandung Regency</p>
-                    <ul class="list-disc pl-4 space-y-1 text-[11.5px] leading-relaxed text-slate-800">
-                        <li>Taught Microsoft Office according to vocational curriculum standards and supervised hands-on computer lab sessions.</li>
-                    </ul>
-                </div>
-            
-                        </section>
-                        <section>
-                            <h2 class="font-bold text-xs uppercase tracking-wider border-b border-slate-400 pb-0.5 mb-1.5">TECHNICAL &amp; OPERATIONAL SKILLS</h2>
-                            
-                <div class="mb-2.5 last:mb-0">
-                    <p class="text-[11.5px] font-bold text-slate-900">Warehouse &amp; Operations Administration</p>
-                    <p class="text-[11px] text-slate-600 leading-snug">Warehouse Management System (WMS), Inventory Control, Purchase Orders (PO), Delivery Notes, Data Entry &amp; Verification, Data Backup</p>
-                </div>
-            
-                <div class="mb-2.5 last:mb-0">
-                    <p class="text-[11.5px] font-bold text-slate-900">App Development &amp; Automation</p>
-                    <p class="text-[11px] text-slate-600 leading-snug">Google AI Studio, Google Apps Script, Google Sheets Database, Google Forms, Kodular, HTML5/Tailwind CSS, Modern JavaScript</p>
-                </div>
-            
-                <div class="mb-2.5 last:mb-0">
-                    <p class="text-[11.5px] font-bold text-slate-900">Office &amp; AI Workflow Orchestration</p>
-                    <p class="text-[11px] text-slate-600 leading-snug">Microsoft Office &amp; Excel, Accounting &amp; Bookkeeping, Google Flow, ElevenLabs, Claude Production Pipeline</p>
-                </div>
-            
-                        </section>
-                        <div class="grid grid-cols-2 gap-6 pt-1">
-                            <section>
-                                <h2 class="font-bold text-xs uppercase tracking-wider border-b border-slate-400 pb-0.5 mb-1.5">EDUCATION</h2>
-                                
-                <div class="mb-2 last:mb-0">
-                    <p class="text-[12px] font-bold text-slate-900">Bachelor of Public Administration (S1 Ilmu Administrasi Negara)</p>
-                    <p class="text-[11px] text-slate-600"><span>Universitas Terbuka</span> (<span>2023 – Present</span>)</p>
-                </div>
-            
-                <div class="mb-2 last:mb-0">
-                    <p class="text-[12px] font-bold text-slate-900">Vocational High School — Accounting</p>
-                    <p class="text-[11px] text-slate-600"><span>SMKN 3 Baleendah</span> (<span>2013 – 2016</span>)</p>
-                </div>
-            
-                            </section>
-                            <section>
-                                <h2 class="font-bold text-xs uppercase tracking-wider border-b border-slate-400 pb-0.5 mb-1.5">ACHIEVEMENTS &amp; CERTIFICATIONS</h2>
-                                
-                <ul class="list-disc pl-4 space-y-1 text-[11px] text-slate-700 leading-snug">
-                    <li>Processed and verified 1,500+ ATR/BPN Bandung Regency land documents while maintaining an error rate below 1%.</li><li>Active Civil Servant Selection (CPNS SKD &amp; SKB) preparation and lightweight micro-SaaS development for SMEs.</li>
-                </ul>
-            
-                            </section>
-                        </div>
-                    </div>
-                
-    </main>
+  <!-- LIVE SANDBOX DEMO SECTION -->
+  <section id="sandbox-demo" class="bg-slate-900 text-white py-14 sm:py-20 border-y border-slate-800">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 space-y-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+        <div class="space-y-2">
+          <span class="text-xs font-bold uppercase tracking-wider text-brand-400">Interactive Sandbox</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold">Coba Langsung Simulasi Aplikasi</h2>
+          <p class="text-sm text-slate-400 max-w-2xl">
+            Rasakan langsung cara kerja aplikasi kasir multi-channel dan generator prompt video AI tanpa perlu login.
+          </p>
+        </div>
 
-    <script>
-        function switchWebLang(lang) {
-            const viewId = document.getElementById('cv-view-id');
-            const viewEn = document.getElementById('cv-view-en');
-            const btnId = document.getElementById('btn-web-id');
-            const btnEn = document.getElementById('btn-web-en');
+        <div class="inline-flex p-1 rounded-2xl bg-slate-800 border border-slate-700 self-start">
+          <button type="button" id="tab-demo-pos" onclick="switchDemoTab('pos')" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-brand-600 text-white shadow transition-all">
+            Simulasi Kasir POS
+          </button>
+          <button type="button" id="tab-demo-ai" onclick="switchDemoTab('ai')" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-300 hover:text-white transition-all">
+            Generator Prompt AI
+          </button>
+        </div>
+      </div>
 
-            if (lang === 'id') {
-                viewId.classList.remove('hidden');
-                viewEn.classList.add('hidden');
-                btnId.className = 'px-3 py-1.5 rounded-full text-xs font-extrabold bg-emerald-500 text-slate-950 transition-all cursor-pointer';
-                btnEn.className = 'px-3 py-1.5 rounded-full text-xs font-extrabold text-slate-300 hover:text-white transition-all cursor-pointer';
-            } else {
-                viewEn.classList.remove('hidden');
-                viewId.classList.add('hidden');
-                btnEn.className = 'px-3 py-1.5 rounded-full text-xs font-extrabold bg-emerald-500 text-slate-950 transition-all cursor-pointer';
-                btnId.className = 'px-3 py-1.5 rounded-full text-xs font-extrabold text-slate-300 hover:text-white transition-all cursor-pointer';
-            }
-            document.documentElement.lang = lang;
+      <!-- Demo 1: POS Simulator -->
+      <div id="demo-panel-pos" class="grid grid-cols-1 lg:grid-cols-12 gap-6 bg-slate-950/60 border border-slate-800 rounded-3xl p-5 sm:p-7">
+        <div class="lg:col-span-7 space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="text-xs font-bold uppercase tracking-wider text-slate-400">1. Pilih Channel Penjualan</span>
+            <div class="flex gap-1.5">
+              <button type="button" onclick="setPosChannel('Offline')" data-channel="Offline" class="channel-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-brand-600 text-white">Offline</button>
+              <button type="button" onclick="setPosChannel('Shopee')" data-channel="Shopee" class="channel-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 text-slate-300">Shopee</button>
+              <button type="button" onclick="setPosChannel('TikTok')" data-channel="TikTok" class="channel-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 text-slate-300">TikTok</button>
+            </div>
+          </div>
+
+          <div>
+            <div class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-3">2. Klik Produk untuk Masuk ke Struk</div>
+            <div id="pos-product-list" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5">
+          <div class="bg-white text-slate-900 rounded-2xl p-5 font-mono text-xs shadow-xl space-y-4">
+            <div class="text-center border-b border-dashed border-slate-300 pb-3">
+              <div class="font-extrabold text-sm">BUTIK RYANI • POS DEMO</div>
+              <div class="text-[11px] text-slate-500">Thermal 58mm • Channel: <span id="receipt-channel" class="font-bold text-brand-700">OFFLINE</span></div>
+            </div>
+            <div id="receipt-items" class="space-y-2.5 min-h-[110px]"></div>
+            <div class="border-t border-dashed border-slate-300 pt-3 flex items-center justify-between text-sm font-extrabold">
+              <span>TOTAL</span>
+              <span id="receipt-total">Rp 0</span>
+            </div>
+            <button type="button" onclick="checkoutPosDemo()" class="w-full py-3 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-sans font-bold text-xs shadow transition-all">
+              Simpan Transaksi &amp; Potong Stok
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Demo 2: AI Prompt Generator -->
+      <div id="demo-panel-ai" class="hidden grid grid-cols-1 lg:grid-cols-12 gap-6 bg-slate-950/60 border border-slate-800 rounded-3xl p-5 sm:p-7">
+        <div class="lg:col-span-5 space-y-4">
+          <div>
+            <label class="block text-xs font-semibold text-slate-300 mb-1.5">Nama Produk Fashion</label>
+            <input type="text" id="ai-item-name" value="Gamis Silk Sage Green" oninput="generateFashionPrompt()" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-brand-500" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-300 mb-1.5">Konsep Latar &amp; Pencahayaan</label>
+            <select id="ai-style-preset" onchange="generateFashionPrompt()" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-brand-500">
+              <option value="Editorial Studio Minimalis">Editorial Studio Minimalis</option>
+              <option value="Golden Hour Outdoor Courtyard">Golden Hour Outdoor Courtyard</option>
+              <option value="Modern Aesthetic Cafe Interior">Modern Aesthetic Cafe Interior</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-300 mb-1.5">Gerakan Kamera (6–8 Detik)</label>
+            <select id="ai-camera-motion" onchange="generateFashionPrompt()" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-brand-500">
+              <option value="Slow Dolly In + Fabric Sway">Slow Dolly In + Fabric Sway</option>
+              <option value="Smooth Orbit 45 Degree">Smooth Orbit 45 Degree</option>
+              <option value="Full Body Tilt Up Cinematic">Full Body Tilt Up Cinematic</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="lg:col-span-7 flex flex-col justify-between bg-slate-900 border border-slate-800 rounded-2xl p-5 space-y-4">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-mono text-brand-400 font-semibold">Output Prompt Siap Tempel ke Google Flow</span>
+            <button type="button" onclick="copyFashionPrompt()" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-white inline-flex items-center gap-1.5">
+              <i class="fa-regular fa-copy"></i> <span>Salin Prompt</span>
+            </button>
+          </div>
+          <pre id="ai-prompt-output" class="whitespace-pre-wrap font-mono text-xs text-slate-200 leading-relaxed bg-slate-950 p-4 rounded-xl border border-slate-800 flex-1"></pre>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES & WORKFLOW SECTION -->
+  <section id="layanan" class="max-w-6xl mx-auto px-4 sm:px-6 py-14 sm:py-20 space-y-10">
+    <div class="text-center max-w-2xl mx-auto space-y-2">
+      <span class="text-xs font-bold uppercase tracking-wider text-brand-600">Layanan Freelance</span>
+      <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">Solusi yang Bisa Saya Kerjakan untuk Anda</h2>
+      <p class="text-sm text-slate-600">Fleksibel untuk UMKM, toko online, tim kreatif, maupun kebutuhan administrasi &amp; edukasi.</p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+      <div class="bg-white rounded-3xl p-6 border border-slate-200 shadow-xs flex flex-col justify-between space-y-6">
+        <div class="space-y-3">
+          <div class="w-11 h-11 rounded-2xl bg-brand-50 text-brand-600 flex items-center justify-center text-lg">
+            <i class="fa-solid fa-cash-register"></i>
+          </div>
+          <h3 class="text-lg font-extrabold text-slate-900">Aplikasi Kasir (POS) &amp; Stok</h3>
+          <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+            Sistem kasir web-based, struk thermal Bluetooth/USB, rekap stok multi-channel, dan laporan laba rugi otomatis di Google Sheets.
+          </p>
+        </div>
+        <a href="#kontak" onclick="prefillInquiry('Aplikasi Kasir (POS) & Stok')" class="w-full py-2.5 px-4 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold text-center transition-colors">
+          Konsultasi Paket Ini
+        </a>
+      </div>
+
+      <div class="bg-white rounded-3xl p-6 border-2 border-brand-500 shadow-md flex flex-col justify-between space-y-6 relative">
+        <span class="absolute -top-3 right-5 px-3 py-0.5 rounded-full bg-brand-600 text-white text-[10px] font-bold uppercase tracking-wider">Paling Diminati</span>
+        <div class="space-y-3">
+          <div class="w-11 h-11 rounded-2xl bg-purple-50 text-purple-600 flex items-center justify-center text-lg">
+            <i class="fa-solid fa-wand-magic-sparkles"></i>
+          </div>
+          <h3 class="text-lg font-extrabold text-slate-900">Custom AI Workflow &amp; Generator</h3>
+          <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+            Pembuatan alat bantu konten otomatis (lookbook fashion, naskah video pendek, prompt Google Flow, integrasi Gemini API) khusus brand Anda.
+          </p>
+        </div>
+        <a href="#kontak" onclick="prefillInquiry('Custom AI Workflow & Generator')" class="w-full py-2.5 px-4 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-bold text-center shadow-sm transition-colors">
+          Konsultasi Paket Ini
+        </a>
+      </div>
+
+      <div class="bg-white rounded-3xl p-6 border border-slate-200 shadow-xs flex flex-col justify-between space-y-6">
+        <div class="space-y-3">
+          <div class="w-11 h-11 rounded-2xl bg-blue-50 text-blue-600 flex items-center justify-center text-lg">
+            <i class="fa-solid fa-table-columns"></i>
+          </div>
+          <h3 class="text-lg font-extrabold text-slate-900">Sistem Administrasi &amp; Simulasi CAT</h3>
+          <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+            Otomasi input data kantor/sekolah berbasis Google Apps Script, dashboard monitoring, hingga platform tryout ujian CAT berbasis web.
+          </p>
+        </div>
+        <a href="#kontak" onclick="prefillInquiry('Sistem Administrasi & Simulasi CAT')" class="w-full py-2.5 px-4 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold text-center transition-colors">
+          Konsultasi Paket Ini
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- BIO KIT & CONTACT CTA SECTION -->
+  <section id="tentang" class="max-w-6xl mx-auto px-4 sm:px-6 pb-16 space-y-8">
+    <div id="kontak" class="bg-gradient-to-br from-slate-900 via-slate-900 to-emerald-950 text-white rounded-3xl p-7 sm:p-10 shadow-xl flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
+      <div class="space-y-2 max-w-xl">
+        <span class="text-xs font-bold uppercase tracking-wider text-brand-400">Siap Mulai Proyek?</span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold">Ceritakan Alur Kerja Anda, Saya Buatkan Sistemnya.</h2>
+        <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+          Konsultasi awal gratis untuk memetakan kebutuhan aplikasi, struktur Google Sheets, dan estimasi pengerjaan.
+        </p>
+      </div>
+      <div class="flex flex-wrap gap-3 shrink-0">
+        <a href="https://wa.me/6281234567890" target="_blank" rel="noopener noreferrer" class="wa-link px-6 py-3.5 rounded-2xl bg-brand-600 hover:bg-brand-500 text-white text-xs sm:text-sm font-bold shadow-lg inline-flex items-center gap-2 transition-all">
+          <i class="fa-brands fa-whatsapp text-base"></i>
+          <span>Hubungi via WhatsApp</span>
+        </a>
+        <a href="cv.html" class="cv-link px-5 py-3.5 rounded-2xl bg-white/10 hover:bg-white/20 text-white text-xs sm:text-sm font-bold inline-flex items-center gap-2 transition-all">
+          <i class="fa-regular fa-file-lines"></i>
+          <span>Lihat CV</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- Copyable Bio Kit -->
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <div class="bg-white rounded-3xl p-6 border border-slate-200 space-y-3">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Profil Singkat (Bahasa Indonesia)</span>
+          <button type="button" onclick="copyBioText('bio-id-text', 'Bio Indonesia')" class="px-3 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-xs font-semibold text-slate-700">
+            <i class="fa-regular fa-copy mr-1"></i> Salin
+          </button>
+        </div>
+        <p id="bio-id-text" class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+          Reizal Ubaidillah adalah pengembang aplikasi web kustom dan spesialis otomasi alur kerja AI berbasis di Kabupaten Bandung. Berfokus pada pembuatan sistem POS/inventori terintegrasi Google Sheets &amp; Apps Script serta tools produksi konten berbasis Google AI Studio dan Google Flow.
+        </p>
+      </div>
+
+      <div class="bg-white rounded-3xl p-6 border border-slate-200 space-y-3">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Short Bio (English)</span>
+          <button type="button" onclick="copyBioText('bio-en-text', 'English Bio')" class="px-3 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-xs font-semibold text-slate-700">
+            <i class="fa-regular fa-copy mr-1"></i> Copy
+          </button>
+        </div>
+        <p id="bio-en-text" class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+          Reizal Ubaidillah is a Custom Web App &amp; AI Workflow Developer based in Bandung Regency, Indonesia. He builds lightweight POS &amp; inventory systems powered by Google Sheets &amp; Apps Script, alongside tailored AI content production tools using Google AI Studio and Google Flow.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="bg-white border-t border-slate-200 py-8">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+      <div>
+        &copy; <span id="current-year">2026</span> <strong class="text-slate-800">Reizal Ubaidillah</strong>. Custom Web App &amp; AI Workflow Developer.
+      </div>
+      <div class="flex items-center gap-4">
+        <a href="cv.html" class="cv-link hover:text-brand-600 font-medium">Halaman CV</a>
+        <a href="https://wa.me/6281234567890" target="_blank" rel="noopener noreferrer" class="wa-link hover:text-brand-600 font-medium">WhatsApp</a>
+        <button type="button" onclick="openOwnerLoginModal()" title="Akses Pemilik" class="text-slate-300 hover:text-slate-500 transition-colors p-1">
+          <i class="fa-solid fa-lock text-[11px]"></i>
+        </button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- FLOATING OWNER TOOLBAR (HIDDEN IN CLIENT VIEW) -->
+  <div id="owner-toolbar" class="hidden fixed bottom-4 left-1/2 -translate-x-1/2 z-40 bg-slate-900/95 backdrop-blur-md text-white px-3.5 py-2.5 rounded-2xl shadow-2xl border border-slate-700 flex flex-wrap items-center justify-center gap-2 text-xs max-w-[95vw]">
+    <span class="px-2 py-1 rounded-lg bg-brand-600/20 text-brand-400 font-bold flex items-center gap-1">
+      <i class="fa-solid fa-shield-halved"></i> <span>Owner</span>
+    </span>
+    <label for="profile-photo-input" class="px-2.5 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-medium transition-colors flex items-center gap-1.5 cursor-pointer">
+      <i class="fa-solid fa-camera text-brand-400"></i> <span>Foto</span>
+    </label>
+    <button id="toolbar-adjust-photo-btn" onclick="openPhotoAdjustModal()" class="hidden px-2.5 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-medium transition-colors flex items-center gap-1.5">
+      <i class="fa-solid fa-crop-simple text-brand-400"></i> <span>Posisi</span>
+    </button>
+    <button onclick="openAddProjectModal()" class="px-2.5 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-medium transition-colors flex items-center gap-1.5">
+      <i class="fa-solid fa-wand-magic-sparkles text-brand-400"></i> <span>+ Portofolio AI</span>
+    </button>
+    <button onclick="openSettingsModal()" class="px-2.5 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-medium transition-colors flex items-center gap-1.5">
+      <i class="fa-solid fa-sliders text-brand-400"></i> <span>Kontak &amp; Sheets</span>
+    </button>
+    <button onclick="exportPublishReadyHtml()" class="px-2.5 py-1.5 rounded-xl bg-brand-600 hover:bg-brand-500 text-white font-bold transition-colors flex items-center gap-1.5">
+      <i class="fa-solid fa-download"></i> <span>Export Siap Publish</span>
+    </button>
+    <button onclick="lockOwnerMode()" class="px-2.5 py-1.5 rounded-xl bg-rose-600/20 hover:bg-rose-600/30 text-rose-300 font-semibold transition-colors flex items-center gap-1">
+      <i class="fa-solid fa-lock"></i> <span>Kunci</span>
+    </button>
+  </div>
+
+  <!-- MODAL: OWNER LOGIN -->
+  <div id="owner-login-modal" class="fixed inset-0 z-50 hidden bg-slate-900/75 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-sm w-full p-6 shadow-2xl border border-slate-200 space-y-4 animate-fade-in">
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <div class="w-8 h-8 rounded-xl bg-slate-900 text-brand-400 flex items-center justify-center text-xs">
+            <i class="fa-solid fa-key"></i>
+          </div>
+          <h3 class="font-bold text-slate-900 text-sm">Verifikasi Mode Pemilik</h3>
+        </div>
+        <button type="button" onclick="closeOwnerLoginModal()" class="w-8 h-8 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <form onsubmit="verifyOwnerLogin(event)" class="space-y-3">
+        <div>
+          <label class="block text-xs font-semibold text-slate-600 mb-1">Masukkan Password Pemilik</label>
+          <input type="password" id="owner-pin-input" autocomplete="current-password" placeholder="••••••••" class="w-full border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-brand-600" />
+          <p id="owner-pin-error" class="hidden text-xs text-rose-600 font-semibold mt-1">Password salah. Silakan coba lagi.</p>
+        </div>
+        <button type="submit" class="w-full py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold shadow">
+          Buka Mode Edit
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: CASE STUDY DETAIL -->
+  <div id="project-modal" class="fixed inset-0 z-50 hidden bg-slate-900/75 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl border border-slate-200 animate-fade-in">
+      <div class="sticky top-0 bg-white/95 backdrop-blur-md px-6 py-4 border-b border-slate-100 flex items-center justify-between">
+        <span id="modal-category" class="text-xs font-bold uppercase tracking-wider text-brand-600">Studi Kasus</span>
+        <button type="button" onclick="closeProjectModal()" class="w-8 h-8 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <div id="project-modal-body" class="p-6 space-y-5"></div>
+    </div>
+  </div>
+
+  <!-- MODAL: SETTINGS (GOOGLE SHEETS, CONTACTS & CV LINK) -->
+  <div id="settings-modal" class="fixed inset-0 z-50 hidden bg-slate-900/75 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-lg w-full max-h-[92vh] overflow-y-auto shadow-2xl border border-slate-200 animate-fade-in">
+      <div class="sticky top-0 bg-white/95 backdrop-blur-md px-6 py-4 border-b border-slate-100 flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <i class="fa-solid fa-sliders text-brand-600"></i>
+          <h3 class="font-bold text-slate-900 text-base">Pengaturan Kontak, CV &amp; Cloud Sheets</h3>
+        </div>
+        <button type="button" onclick="closeSettingsModal()" class="w-8 h-8 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <form onsubmit="saveContactSettings(event)" class="p-6 space-y-4">
+        <div class="p-4 rounded-2xl bg-emerald-50 border border-emerald-200 space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold text-emerald-900"><i class="fa-solid fa-cloud-arrow-up mr-1"></i> Sinkronisasi Google Sheets</span>
+            <button type="button" onclick="openAppsScriptModal()" class="px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-bold">
+              Lihat Kode Script
+            </button>
+          </div>
+          <p class="text-[11px] text-emerald-800 leading-relaxed">
+            Tempel URL Web App Google Apps Script agar foto, portofolio, dan kontak otomatis tersinkron ke semua HP/laptop klien.
+          </p>
+          <input type="url" id="input-gas-url" placeholder="https://script.google.com/macros/s/.../exec" class="w-full bg-white border border-emerald-300 rounded-xl px-3 py-2 text-xs font-mono focus:outline-none focus:border-emerald-600" />
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Nomor WhatsApp (628...)</label>
+            <input type="text" id="input-wa" placeholder="6281234567890" class="w-full border border-slate-300 rounded-xl px-3.5 py-2 text-sm focus:outline-none focus:border-brand-600" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Email Aktif</label>
+            <input type="email" id="input-email" placeholder="nama@email.com" class="w-full border border-slate-300 rounded-xl px-3.5 py-2 text-sm focus:outline-none focus:border-brand-600" />
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">Link Website / File Halaman CV</label>
+          <input type="text" id="input-cv-url" placeholder="cv.html atau https://cv-anda.vercel.app" class="w-full border border-slate-300 rounded-xl px-3.5 py-2 text-sm focus:outline-none focus:border-brand-600" />
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">Ganti Password Pemilik (Opsional)</label>
+          <input type="password" id="input-owner-pin" placeholder="Biarkan kosong jika tidak diubah" class="w-full border border-slate-300 rounded-xl px-3.5 py-2 text-sm focus:outline-none focus:border-brand-600" />
+        </div>
+
+        <div class="pt-2 flex items-center justify-end gap-2">
+          <button type="button" onclick="closeSettingsModal()" class="px-4 py-2.5 rounded-xl bg-slate-100 text-slate-700 text-xs font-semibold">Batal</button>
+          <button type="submit" class="px-5 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-bold shadow-sm">
+            Simpan &amp; Sinkronkan
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: APPS SCRIPT BACKEND CODE -->
+  <div id="apps-script-modal" class="fixed inset-0 z-[55] hidden bg-slate-900/80 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl border border-slate-200 animate-fade-in">
+      <div class="sticky top-0 bg-white px-6 py-4 border-b border-slate-100 flex items-center justify-between">
+        <h3 class="font-bold text-slate-900 text-sm">Kode Backend Google Apps Script (Tab: Config)</h3>
+        <button type="button" onclick="closeAppsScriptModal()" class="w-8 h-8 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <div class="p-6 space-y-4">
+        <p class="text-xs text-slate-600 leading-relaxed">
+          1. Buat Google Sheet baru &rarr; beri nama tab pertama <strong>Config</strong>.<br />
+          2. Buka menu <strong>Ekstensi &rarr; Apps Script</strong>, tempel kode di bawah ini, lalu klik <strong>Deploy &rarr; New Deployment &rarr; Web App</strong> (Execute as: <em>Me</em>, Who has access: <em>Anyone</em>).
+        </p>
+        <div class="relative">
+          <button type="button" onclick="copyAppsScriptCode()" class="absolute top-3 right-3 px-3 py-1.5 rounded-lg bg-brand-600 hover:bg-brand-500 text-white text-xs font-bold shadow">
+            Salin Kode
+          </button>
+          <pre id="apps-script-code" class="bg-slate-900 text-emerald-300 font-mono text-[11px] p-4 rounded-2xl overflow-x-auto leading-relaxed">function getConfigSheet() {
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  let sheet = ss.getSheetByName('Config');
+  if (!sheet) {
+    sheet = ss.insertSheet('Config');
+    sheet.appendRow(['Key', 'Value']);
+  }
+  return sheet;
+}
+
+function doGet(e) {
+  const sheet = getConfigSheet();
+  const rows = sheet.getDataRange().getValues();
+  const config = {};
+  for (let i = 1; i &lt; rows.length; i++) {
+    if (rows[i][0]) config[rows[i][0]] = rows[i][1];
+  }
+  return ContentService
+    .createTextOutput(JSON.stringify({ status: 'ok', config: config }))
+    .setMimeType(ContentService.MimeType.JSON);
+}
+
+function doPost(e) {
+  const sheet = getConfigSheet();
+  const body = JSON.parse(e.postData.contents);
+  const cfg = body.config || {};
+  const rows = sheet.getDataRange().getValues();
+  const keyRowMap = {};
+  for (let i = 1; i &lt; rows.length; i++) {
+    keyRowMap[rows[i][0]] = i + 1;
+  }
+  Object.keys(cfg).forEach(function(key) {
+    const val = typeof cfg[key] === 'object' ? JSON.stringify(cfg[key]) : String(cfg[key]);
+    if (keyRowMap[key]) {
+      sheet.getRange(keyRowMap[key], 2).setValue(val);
+    } else {
+      sheet.appendRow([key, val]);
+    }
+  });
+  return ContentService
+    .createTextOutput(JSON.stringify({ status: 'ok' }))
+    .setMimeType(ContentService.MimeType.JSON);
+}</pre>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: PHOTO POSITION & ZOOM ADJUSTER -->
+  <div id="photo-adjust-modal" class="fixed inset-0 z-50 hidden bg-slate-900/75 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border border-slate-200 space-y-5 animate-fade-in">
+      <div class="flex items-center justify-between">
+        <h3 class="font-bold text-slate-900 text-base">Atur Posisi &amp; Zoom Foto Profil</h3>
+        <button type="button" onclick="closePhotoAdjustModal()" class="w-8 h-8 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <div class="flex flex-col items-center space-y-2">
+        <div id="photo-adjust-frame" class="w-44 h-44 rounded-3xl bg-slate-100 border-2 border-brand-500 overflow-hidden cursor-move relative shadow-inner">
+          <img id="photo-adjust-preview" src="" alt="Preview Framing" class="w-full h-full object-cover select-none pointer-events-none" />
+        </div>
+        <span class="text-[11px] text-slate-500">Geser foto langsung di kotak atau gunakan slider di bawah</span>
+      </div>
+
+      <div class="space-y-3 text-xs">
+        <div>
+          <div class="flex justify-between font-semibold text-slate-700 mb-1">
+            <span>Zoom</span>
+            <span id="photo-zoom-val">1.00x</span>
+          </div>
+          <input type="range" id="slider-photo-zoom" min="1" max="2.5" step="0.05" value="1" oninput="updatePhotoAdjustFromSlider()" class="w-full accent-brand-600" />
+        </div>
+        <div>
+          <div class="flex justify-between font-semibold text-slate-700 mb-1">
+            <span>Geser Horizontal (X)</span>
+            <span id="photo-x-val">0%</span>
+          </div>
+          <input type="range" id="slider-photo-x" min="-50" max="50" step="1" value="0" oninput="updatePhotoAdjustFromSlider()" class="w-full accent-brand-600" />
+        </div>
+        <div>
+          <div class="flex justify-between font-semibold text-slate-700 mb-1">
+            <span>Geser Vertikal (Y)</span>
+            <span id="photo-y-val">0%</span>
+          </div>
+          <input type="range" id="slider-photo-y" min="-50" max="50" step="1" value="0" oninput="updatePhotoAdjustFromSlider()" class="w-full accent-brand-600" />
+        </div>
+
+        <div class="flex items-center justify-between gap-2 pt-2">
+          <button type="button" onclick="resetPhotoTransform()" class="px-3.5 py-2.5 rounded-xl text-xs font-semibold text-slate-600 hover:bg-slate-100 transition-colors">
+            Reset Tengah
+          </button>
+          <div class="flex gap-2">
+            <button type="button" onclick="closePhotoAdjustModal()" class="px-4 py-2.5 rounded-xl bg-slate-100 text-slate-700 text-xs font-semibold">Batal</button>
+            <button type="button" onclick="savePhotoTransform()" class="px-5 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-semibold shadow-sm">Simpan Posisi</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: ADD / EDIT PORTFOLIO PROJECT WITH AI ASSISTANT -->
+  <div id="project-editor-modal" class="fixed inset-0 z-50 hidden bg-slate-900/75 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-2xl w-full max-h-[92vh] overflow-y-auto shadow-2xl border border-slate-200 animate-fade-in">
+      <div class="sticky top-0 bg-white/95 backdrop-blur-md px-6 py-4 border-b border-slate-100 flex items-center justify-between z-10">
+        <div class="flex items-center gap-2">
+          <i class="fa-solid fa-wand-magic-sparkles text-brand-600"></i>
+          <h3 id="project-editor-heading" class="font-bold text-slate-900 text-base">Tambah Studi Kasus Portofolio (Dibantu AI)</h3>
+        </div>
+        <button onclick="closeProjectEditorModal()" class="w-8 h-8 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <div class="p-6 space-y-5">
+        <!-- AI Generator Box -->
+        <div class="p-4 rounded-2xl bg-gradient-to-br from-slate-900 to-slate-800 text-white space-y-3 border border-brand-500/30">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold text-brand-400 flex items-center gap-1.5">
+              <i class="fa-solid fa-sparkles"></i> Asisten Penulis Studi Kasus AI
+            </span>
+            <span class="text-[10px] font-mono text-slate-400">Gemini Auto-Fill</span>
+          </div>
+          <p class="text-xs text-slate-300 leading-relaxed">
+            Ketik gambaran singkat aplikasi yang baru Anda buat (misal: <em>"Aplikasi rekap absensi & gaji karyawan toko berbasis Google Sheets"</em>), lalu klik <strong>Generate dengan AI</strong> untuk mengisi semua kolom otomatis.
+          </p>
+          <div class="flex flex-col sm:flex-row gap-2">
+            <input type="text" id="ai-project-brief" placeholder="Ceritakan singkat proyek baru Anda..." class="flex-1 bg-slate-950/80 border border-slate-700 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-white placeholder-slate-500 focus:outline-none focus:border-brand-500" />
+            <button type="button" id="ai-generate-project-btn" onclick="generateProjectWithAI()" class="px-4 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-500 text-white text-xs font-bold shadow transition-all flex items-center justify-center gap-1.5 shrink-0">
+              <i class="fa-solid fa-wand-magic-sparkles"></i> <span>Generate dengan AI</span>
+            </button>
+          </div>
+        </div>
+
+        <input type="hidden" id="edit-project-id" value="" />
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Kategori Proyek</label>
+            <select id="edit-project-category" class="w-full border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-brand-600">
+              <option value="bisnis">Bisnis & POS</option>
+              <option value="ai">AI & Konten</option>
+              <option value="edukasi">Edukasi & CAT</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Metrik / Highlight Singkat</label>
+            <input type="text" id="edit-project-metric" placeholder="Contoh: Otomatis • Sinkron Sheets" class="w-full border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-brand-600" />
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">Judul Proyek / Aplikasi</label>
+          <input type="text" id="edit-project-title" placeholder="Contoh: Sistem Rekap Absensi & Payroll UMKM" class="w-full border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-brand-600" />
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">Ringkasan Proyek (1–2 Kalimat)</label>
+          <textarea id="edit-project-summary" rows="2" placeholder="Penjelasan singkat fungsi utama aplikasi..." class="w-full border border-slate-300 rounded-xl px-3.5 py-2 text-sm focus:outline-none focus:border-brand-600"></textarea>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Tantangan / Masalah Klien</label>
+            <textarea id="edit-project-problem" rows="3" placeholder="Masalah sebelum ada sistem ini..." class="w-full border border-slate-300 rounded-xl px-3.5 py-2 text-xs sm:text-sm focus:outline-none focus:border-brand-600"></textarea>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Solusi Teknis yang Dibangun</label>
+            <textarea id="edit-project-solution" rows="3" placeholder="Cara kerja solusi yang Anda bangun..." class="w-full border border-slate-300 rounded-xl px-3.5 py-2 text-xs sm:text-sm focus:outline-none focus:border-brand-600"></textarea>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">Daftar Fitur Utama (1 baris = 1 fitur)</label>
+          <textarea id="edit-project-features" rows="3" placeholder="Input data cepat dari HP&#10;Rekap otomatis ke Google Sheets&#10;Cetak laporan PDF" class="w-full border border-slate-300 rounded-xl px-3.5 py-2 text-xs sm:text-sm focus:outline-none focus:border-brand-600"></textarea>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">Teknologi yang Digunakan (Pisahkan dengan koma)</label>
+          <input type="text" id="edit-project-tech" placeholder="Google Sheets DB, Google Apps Script, Tailwind CSS" class="w-full border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm font-mono focus:outline-none focus:border-brand-600" />
+        </div>
+
+        <div class="pt-3 border-t border-slate-100 flex items-center justify-between gap-3">
+          <button type="button" onclick="resetProjectsToDefault()" class="px-3.5 py-2.5 rounded-xl text-xs font-semibold text-rose-600 hover:bg-rose-50 transition-colors">
+            Reset Bawaan (4)
+          </button>
+          <div class="flex gap-2">
+            <button type="button" onclick="closeProjectEditorModal()" class="px-4 py-2.5 rounded-xl bg-slate-100 text-slate-700 text-xs font-semibold">Batal</button>
+            <button type="button" id="save-project-btn" onclick="saveProjectFromModal()" class="px-5 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-bold shadow-sm">
+              Simpan ke Portofolio
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ==========================================
+    // 1. DATA STUDI KASUS PROYEK NYATA (DEFAULT)
+    // ==========================================
+    const DEFAULT_CASE_STUDIES = [
+      {
+        id: 'butik-ryani',
+        category: 'bisnis',
+        categoryLabel: 'Bisnis, POS & Inventori',
+        icon: 'fa-store',
+        iconBg: 'bg-brand-50 text-brand-600',
+        accentGradient: 'from-brand-600 to-emerald-600',
+        mockupBadge: 'POS • Inventory • Thermal 58mm',
+        mockupMetric: 'Multi-Channel Sync',
+        title: 'Sistem Manajemen Inventori & POS Multi-Channel (Butik Ryani)',
+        summary: 'Aplikasi kasir (POS) web-based terintegrasi Google Sheets dengan sinkronisasi stok multi-channel (Offline, Shopee, TikTok), struk thermal 58mm, dan kontrol PIN Owner.',
+        problem: 'Pencatatan stok manual di butik fisik sering selisih dengan penjualan di Shopee dan TikTok Live, serta sulit melacak profit bersih harian.',
+        solution: 'Membangun aplikasi web responsif berbasis Google Sheets & Apps Script dengan sistem pemotongan stok otomatis per channel dan perlindungan akses Owner Mode.',
+        features: [
+          'Kasir cepat dengan dukungan cetak struk thermal 58mm & 80mm',
+          'Sinkronisasi stok real-time antar toko offline dan marketplace',
+          'Pemisahan hak akses kasir vs Owner Mode (PIN terenkripsi)',
+          'Rekap omzet, HPP, dan laba bersih otomatis di Google Sheets'
+        ],
+        tech: ['Google AI Studio', 'Google Sheets DB', 'Google Apps Script', 'Tailwind CSS', 'Thermal Print CSS']
+      },
+      {
+        id: 'fashion-lookbook-ai',
+        category: 'ai',
+        categoryLabel: 'AI & Otomasi Konten',
+        icon: 'fa-shirt',
+        iconBg: 'bg-purple-50 text-purple-600',
+        accentGradient: 'from-purple-600 to-indigo-600',
+        mockupBadge: 'AI Lookbook • Google Flow',
+        mockupMetric: '6-8s Video Prompts',
+        title: 'Fashion Lookbook & Short-Form Video Prompt Generator',
+        summary: 'Alat bantu produksi katalog fashion otomatis untuk konten Reels/TikTok menggunakan alur Google Flow, lengkap dengan konsistensi pencahayaan studio dan pose model.',
+        problem: 'Produksi konten video katalog pakaian membutuhkan biaya sesi foto berulang dan sering kali hasil prompt AI tidak konsisten antar adegan.',
+        solution: 'Merancang generator prompt terstruktur khusus fashion & lookbook yang mengunci detail tekstur kain, sudut kamera sinematik, dan durasi klip 6–8 detik.',
+        features: [
+          'Preset gaya editorial studio, lifestyle cafe, hingga runway urban',
+          'Penguncian konsistensi tekstur bahan & warna produk fashion',
+          'Optimasi parameter gerakan kamera untuk Google Flow (6–8 detik)',
+          'Integrasi daftar produk dari Google Sheets untuk generate massal'
+        ],
+        tech: ['Google Flow', 'Prompt Engineering', 'JavaScript ES6', 'Google Sheets Integration']
+      },
+      {
+        id: 'ai-animation-orchestrator',
+        category: 'ai',
+        categoryLabel: 'AI & Otomasi Konten',
+        icon: 'fa-film',
+        iconBg: 'bg-amber-50 text-amber-600',
+        accentGradient: 'from-amber-500 to-orange-600',
+        mockupBadge: 'Story • Voiceover • Scene AI',
+        mockupMetric: 'End-to-End Pipeline',
+        title: 'AI Animation Production Orchestrator (Misteri & Komedi Lokal)',
+        summary: 'Pipeline produksi konten animasi pendek gaya lokal Indonesia (seperti seri Misteri Kentongan Tengah Malam & sketsa komedi) dari ide cerita hingga prompt visual.',
+        problem: 'Membuat cerita berseri dengan karakter konsisten, narasi suara pas, dan pembagian adegan per 8 detik memakan waktu lama bila dikerjakan manual.',
+        solution: 'Membangun aplikasi orkestrasi produksi yang memecah naskah menjadi storyboard per adegan, naskah voiceover ElevenLabs, dan prompt video terstandar.',
+        features: [
+          'Generator alur cerita otomatis lengkap dengan hook & plot twist',
+          'Pemecah adegan (scene breakdown) berdurasi 6–8 detik per klip',
+          'Format naskah siap baca dengan penanda intonasi untuk ElevenLabs',
+          'Penyimpanan database karakter & latar agar visual tetap konsisten'
+        ],
+        tech: ['Gemini AI', 'ElevenLabs Workflow', 'Google Flow', 'Apps Script', 'Web UI']
+      },
+      {
+        id: 'simulasi-cat-cpns',
+        category: 'edukasi',
+        categoryLabel: 'Edukasi & Simulasi CAT',
+        icon: 'fa-laptop-file',
+        iconBg: 'bg-blue-50 text-blue-600',
+        accentGradient: 'from-blue-600 to-cyan-600',
+        mockupBadge: 'CAT Exam Engine • SKD/SKB',
+        mockupMetric: 'Auto Scoring & Timer',
+        title: 'Aplikasi Simulasi CAT CPNS 2026 (SKD & SKB)',
+        summary: 'Platform latihan ujian berbasis komputer (CAT) dengan pengacakan soal otomatis, timer hitung mundur real-time, pembobotan nilai TKP, dan pembahasan instan.',
+        problem: 'Peserta seleksi membutuhkan simulasi dengan tekanan waktu dan pola pengacakan soal yang menyerupai sistem CAT BKN sesungguhnya.',
+        solution: 'Mengembangkan mesin ujian berbasis web ringan yang mampu mengacak bank soal, menghitung skor TWK/TIU/TKP secara presisi, dan menampilkan evaluasi nilai ambang batas.',
+        features: [
+          'Pengacakan urutan soal & opsi jawaban di setiap sesi ujian',
+          'Timer ujian otomatis dengan navigasi nomor soal interaktif',
+          'Perhitungan skor TWK, TIU, dan TKP (skala 1–5) sesuai passing grade',
+          'Kunci jawaban dan pembahasan muncul otomatis setelah ujian selesai'
+        ],
+        tech: ['JavaScript Logic', 'Randomized Engine', 'Responsive Web App', 'Local/Cloud Storage']
+      }
+    ];
+
+    let activeFilterCategory = 'all';
+
+    function getCaseStudies() {
+      try {
+        const saved = localStorage.getItem('reizal_portfolio_projects');
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          if (Array.isArray(parsed) && parsed.length > 0) return parsed;
         }
-    </script>
+      } catch (e) {}
+      if (typeof BAKED_CONFIG !== 'undefined' && Array.isArray(BAKED_CONFIG.projects) && BAKED_CONFIG.projects.length > 0) {
+        return BAKED_CONFIG.projects;
+      }
+      return [...DEFAULT_CASE_STUDIES];
+    }
+
+    async function persistCaseStudies(projectsList, syncCloud) {
+      localStorage.setItem('reizal_portfolio_projects', JSON.stringify(projectsList));
+      updateFilterCounts();
+      renderProjects(activeFilterCategory);
+
+      if (syncCloud) {
+        const settings = getContactSettings();
+        if (settings.gasUrl) {
+          await pushToGoogleSheet({
+            waNumber: settings.waNumber,
+            email: settings.email,
+            cvUrl: settings.cvUrl,
+            ownerPin: settings.ownerPin || 'Reikkbe98',
+            photoDataUrl: getActivePhotoDataUrl(),
+            photoTransform: getSavedPhotoTransform(),
+            projects: projectsList
+          }, false);
+        } else {
+          showToast('Portofolio disimpan di browser! Hubungkan Google Sheets agar tampil di semua perangkat.');
+        }
+      }
+    }
+
+    async function saveContactSettings(e) {
+      e.preventDefault();
+      const gasUrl = document.getElementById('input-gas-url').value.trim();
+      const waRaw = document.getElementById('input-wa').value.trim().replace(/[^0-9]/g, '');
+      const email = document.getElementById('input-email').value.trim();
+      const cvUrl = document.getElementById('input-cv-url').value.trim();
+      const newPin = document.getElementById('input-owner-pin').value.trim();
+
+      const current = getContactSettings();
+      const newSettings = {
+        gasUrl: gasUrl,
+        waNumber: waRaw || current.waNumber,
+        email: email || current.email,
+        cvUrl: cvUrl || 'cv.html',
+        ownerPin: newPin || current.ownerPin || 'Reikkbe98'
+      };
+      localStorage.setItem('reizal_portfolio_settings', JSON.stringify(newSettings));
+      applyContactSettings();
+      closeSettingsModal();
+
+      if (gasUrl) {
+        await pushToGoogleSheet({
+          waNumber: newSettings.waNumber,
+          email: newSettings.email,
+          cvUrl: newSettings.cvUrl,
+          ownerPin: newSettings.ownerPin,
+          photoDataUrl: getActivePhotoDataUrl(),
+          photoTransform: getSavedPhotoTransform(),
+          projects: getCaseStudies()
+        }, false);
+      } else {
+        showToast('Kontak & Link CV disimpan di browser ini!');
+      }
+    }
+
+    function updateFilterCounts() {
+      const list = getCaseStudies();
+      const allBtn = document.querySelector('.filter-btn[data-filter="all"]');
+      if (allBtn) allBtn.textContent = `Semua (${list.length})`;
+    }
+
+    // ==========================================
+    // 2. DATA DEMO MINI POS
+    // ==========================================
+    const POS_CATALOG = [
+      { id: 'BR-01', name: 'Gamis Rayon Premium', price: 165000, stock: 12 },
+      { id: 'BR-02', name: 'Blouse Linen Oversize', price: 115000, stock: 8 },
+      { id: 'BR-03', name: 'Pashmina Silk Crinkle', price: 55000, stock: 24 },
+      { id: 'BR-04', name: 'Kulot Highwaist Scuba', price: 95000, stock: 15 }
+    ];
+    let posCart = [];
+    let selectedChannel = 'Offline';
+
+    // ==========================================
+    // 3. CLOUD SYNC (GOOGLE SHEETS + APPS SCRIPT), PHOTO FRAMING & OWNER MODE
+    // ==========================================
+    // /* BAKED_DEFAULTS_START */
+    const BAKED_CONFIG = {
+      gasUrl: '',
+      waNumber: '6281234567890',
+      email: 'reizal.ubaidillah@email.com',
+      cvUrl: 'cv.html',
+      ownerPin: 'Reikkbe98',
+      photoDataUrl: '',
+      photoTransform: { x: 0, y: 0, zoom: 1 },
+      projects: null
+    };
+    // /* BAKED_DEFAULTS_END */
+
+    let isOwnerUnlocked = false;
+
+    function showToast(message, type = 'success') {
+      const container = document.getElementById('toast-container');
+      if (!container) return;
+      const toast = document.createElement('div');
+      const isError = type === 'error';
+      toast.className = `px-4 py-3 rounded-2xl shadow-xl border text-xs sm:text-sm font-semibold flex items-center gap-2.5 transition-all duration-300 ${
+        isError
+          ? 'bg-rose-950 text-rose-100 border-rose-800'
+          : 'bg-slate-900 text-white border-slate-700'
+      }`;
+      toast.innerHTML = `<i class="fa-solid ${isError ? 'fa-circle-exclamation text-rose-400' : 'fa-circle-check text-brand-400'}"></i><span>${message}</span>`;
+      container.appendChild(toast);
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transform = 'translateY(8px)';
+        setTimeout(() => toast.remove(), 300);
+      }, 3200);
+    }
+
+    function checkInitialOwnerState() {
+      const params = new URLSearchParams(window.location.search);
+      const adminParam = params.get('admin');
+      if (adminParam && adminParam === getOwnerPin()) {
+        sessionStorage.setItem('reizal_owner_unlocked', 'true');
+        activateOwnerMode(false);
+        return;
+      }
+      if (sessionStorage.getItem('reizal_owner_unlocked') === 'true') {
+        activateOwnerMode(false);
+      } else if (adminParam === '1') {
+        setTimeout(() => openOwnerLoginModal(), 250);
+      }
+    }
+
+    function initSecretOwnerShortcut() {
+      window.addEventListener('keydown', (e) => {
+        if ((e.ctrlKey || e.metaKey) && e.shiftKey && e.key.toLowerCase() === 'e') {
+          e.preventDefault();
+          if (isOwnerUnlocked) {
+            lockOwnerMode();
+          } else {
+            openOwnerLoginModal();
+          }
+        }
+      });
+    }
+
+    function openOwnerLoginModal() {
+      if (isOwnerUnlocked) {
+        showToast('Mode Pemilik sudah aktif.');
+        return;
+      }
+      const modal = document.getElementById('owner-login-modal');
+      const input = document.getElementById('owner-pin-input');
+      const err = document.getElementById('owner-pin-error');
+      if (err) err.classList.add('hidden');
+      if (input) input.value = '';
+      if (modal) {
+        modal.classList.remove('hidden');
+        setTimeout(() => input && input.focus(), 100);
+      }
+    }
+
+    function closeOwnerLoginModal() {
+      const modal = document.getElementById('owner-login-modal');
+      if (modal) modal.classList.add('hidden');
+    }
+
+    function verifyOwnerLogin(e) {
+      e.preventDefault();
+      const input = document.getElementById('owner-pin-input');
+      const err = document.getElementById('owner-pin-error');
+      const entered = input ? input.value.trim() : '';
+      if (entered === getOwnerPin()) {
+        sessionStorage.setItem('reizal_owner_unlocked', 'true');
+        closeOwnerLoginModal();
+        activateOwnerMode(true);
+      } else {
+        if (err) err.classList.remove('hidden');
+        if (input) {
+          input.value = '';
+          input.focus();
+        }
+      }
+    }
+
+    function activateOwnerMode(notify = true) {
+      isOwnerUnlocked = true;
+      document.querySelectorAll('.owner-only').forEach(el => el.classList.remove('hidden'));
+      const toolbar = document.getElementById('owner-toolbar');
+      if (toolbar) toolbar.classList.remove('hidden');
+      if (getActivePhotoDataUrl()) {
+        const adjustBtn = document.getElementById('adjust-photo-btn');
+        const toolbarAdjustBtn = document.getElementById('toolbar-adjust-photo-btn');
+        if (adjustBtn) adjustBtn.classList.remove('hidden');
+        if (toolbarAdjustBtn) toolbarAdjustBtn.classList.remove('hidden');
+      }
+      renderProjects(activeFilterCategory);
+      if (notify) showToast('Mode Pemilik aktif! Anda dapat mengedit foto, portofolio & pengaturan.');
+    }
+
+    function lockOwnerMode() {
+      isOwnerUnlocked = false;
+      sessionStorage.removeItem('reizal_owner_unlocked');
+      document.querySelectorAll('.owner-only').forEach(el => el.classList.add('hidden'));
+      const toolbar = document.getElementById('owner-toolbar');
+      if (toolbar) toolbar.classList.add('hidden');
+      renderProjects(activeFilterCategory);
+      showToast('Mode Pemilik dikunci kembali (Tampilan Klien).');
+    }
+
+    document.addEventListener('DOMContentLoaded', async () => {
+      const yearEl = document.getElementById('current-year');
+      if (yearEl) yearEl.textContent = new Date().getFullYear();
+      checkInitialOwnerState();
+      initSecretOwnerShortcut();
+      loadProfilePhoto();
+      initPhotoDragControls();
+      applyContactSettings();
+      updateFilterCounts();
+      renderProjects('all');
+      initPosDemo();
+      generateFashionPrompt();
+      // Pull latest cloud config from Google Sheets automatically on every device
+      await syncFromGoogleSheet(false);
+    });
+
+    function getOwnerPin() {
+      const s = getContactSettings();
+      return (s && s.ownerPin) ? s.ownerPin : (BAKED_CONFIG.ownerPin || 'Reikkbe98');
+    }
+
+    function getContactSettings() {
+      try {
+        const raw = localStorage.getItem('reizal_portfolio_settings');
+        if (raw) {
+          return { ...BAKED_CONFIG, ...JSON.parse(raw) };
+        }
+      } catch (e) {}
+      return { ...BAKED_CONFIG };
+    }
+
+    function getSavedPhotoTransform() {
+      try {
+        const raw = localStorage.getItem('reizal_profile_transform');
+        if (raw) return JSON.parse(raw);
+      } catch (e) {}
+      return BAKED_CONFIG.photoTransform || { x: 0, y: 0, zoom: 1 };
+    }
+
+    function getActivePhotoDataUrl() {
+      return localStorage.getItem('reizal_profile_photo') || BAKED_CONFIG.photoDataUrl || '';
+    }
+
+    async function syncFromGoogleSheet(notifyUser = false) {
+      const s = getContactSettings();
+      if (!s.gasUrl) return;
+      try {
+        const res = await fetch(`${s.gasUrl}?action=getConfig&t=${Date.now()}`);
+        if (!res.ok) return;
+        const data = await res.json();
+        if (data && data.status === 'ok' && data.config) {
+          const cfg = data.config;
+          const merged = {
+            ...s,
+            waNumber: cfg.waNumber || s.waNumber,
+            email: cfg.email || s.email,
+            cvUrl: cfg.cvUrl || s.cvUrl,
+            ownerPin: cfg.ownerPin || s.ownerPin
+          };
+          localStorage.setItem('reizal_portfolio_settings', JSON.stringify(merged));
+          if (cfg.photoDataUrl) {
+            localStorage.setItem('reizal_profile_photo', cfg.photoDataUrl);
+          }
+          if (cfg.photoTransform) {
+            const tr = typeof cfg.photoTransform === 'string' ? JSON.parse(cfg.photoTransform) : cfg.photoTransform;
+            localStorage.setItem('reizal_profile_transform', JSON.stringify(tr));
+          }
+          if (cfg.projects) {
+            const pr = typeof cfg.projects === 'string' ? JSON.parse(cfg.projects) : cfg.projects;
+            if (Array.isArray(pr) && pr.length > 0) {
+              localStorage.setItem('reizal_portfolio_projects', JSON.stringify(pr));
+            }
+          }
+          loadProfilePhoto();
+          applyContactSettings();
+          updateFilterCounts();
+          renderProjects(activeFilterCategory);
+          if (notifyUser) showToast('Data terbaru berhasil dimuat dari Google Sheets!');
+        }
+      } catch (err) {
+        if (notifyUser) showToast('Gagal mengambil data dari Google Sheets.', 'error');
+      }
+    }
+
+    async function pushToGoogleSheet(payload, silent = false) {
+      const s = getContactSettings();
+      if (!s.gasUrl) return;
+      try {
+        await fetch(s.gasUrl, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({ action: 'saveConfig', config: payload })
+        });
+        if (!silent) showToast('Tersimpan & tersinkron ke Google Sheets!');
+      } catch (err) {
+        if (!silent) showToast('Tersimpan lokal, namun gagal sinkron ke Google Sheets.', 'error');
+      }
+    }
+
+    let currentPhotoTransform = getSavedPhotoTransform();
+    let isDraggingPhoto = false;
+    let dragStartMouse = { x: 0, y: 0 };
+    let dragStartOffset = { x: 0, y: 0 };
+
+    function applyPhotoTransformToImg(imgEl, tr) {
+      if (!imgEl || !tr) return;
+      imgEl.style.transform = `translate(${tr.x || 0}%, ${tr.y || 0}%) scale(${tr.zoom || 1})`;
+    }
+
+    function loadProfilePhoto() {
+      const dataUrl = getActivePhotoDataUrl();
+      const tr = getSavedPhotoTransform();
+      currentPhotoTransform = { ...tr };
+      const img = document.getElementById('profile-photo-img');
+      const placeholder = document.getElementById('profile-photo-placeholder');
+      const adjustBtn = document.getElementById('adjust-photo-btn');
+      const toolbarAdjustBtn = document.getElementById('toolbar-adjust-photo-btn');
+
+      if (dataUrl && img) {
+        img.src = dataUrl;
+        img.classList.remove('hidden');
+        applyPhotoTransformToImg(img, currentPhotoTransform);
+        if (placeholder) placeholder.classList.add('hidden');
+        if (adjustBtn && isOwnerUnlocked) adjustBtn.classList.remove('hidden');
+        if (toolbarAdjustBtn) toolbarAdjustBtn.classList.remove('hidden');
+      }
+    }
+
+    async function savePhotoTransform() {
+      localStorage.setItem('reizal_profile_transform', JSON.stringify(currentPhotoTransform));
+      const img = document.getElementById('profile-photo-img');
+      applyPhotoTransformToImg(img, currentPhotoTransform);
+      closePhotoAdjustModal();
+
+      const settings = getContactSettings();
+      if (settings.gasUrl) {
+        await pushToGoogleSheet({
+          waNumber: settings.waNumber,
+          email: settings.email,
+          cvUrl: settings.cvUrl,
+          ownerPin: settings.ownerPin,
+          photoDataUrl: getActivePhotoDataUrl(),
+          photoTransform: currentPhotoTransform,
+          projects: getCaseStudies()
+        }, false);
+      } else {
+        showToast('Posisi & zoom foto tersimpan! Hubungkan Google Sheets agar tersimpan di semua perangkat.');
+      }
+    }
+
+    function initPhotoDragControls() {
+      const frame = document.getElementById('photo-adjust-frame');
+      if (!frame) return;
+
+      const startDrag = (clientX, clientY) => {
+        isDraggingPhoto = true;
+        dragStartMouse = { x: clientX, y: clientY };
+        dragStartOffset = { x: currentPhotoTransform.x, y: currentPhotoTransform.y };
+      };
+
+      const moveDrag = (clientX, clientY) => {
+        if (!isDraggingPhoto) return;
+        const rect = frame.getBoundingClientRect();
+        if (!rect.width || !rect.height) return;
+        const dxPercent = ((clientX - dragStartMouse.x) / rect.width) * 100;
+        const dyPercent = ((clientY - dragStartMouse.y) / rect.height) * 100;
+        currentPhotoTransform.x = Math.max(-50, Math.min(50, dragStartOffset.x + dxPercent));
+        currentPhotoTransform.y = Math.max(-50, Math.min(50, dragStartOffset.y + dyPercent));
+        syncAdjustSlidersWithState();
+        applyPhotoTransformToImg(document.getElementById('photo-adjust-preview'), currentPhotoTransform);
+      };
+
+      const endDrag = () => { isDraggingPhoto = false; };
+
+      frame.addEventListener('mousedown', (e) => { e.preventDefault(); startDrag(e.clientX, e.clientY); });
+      window.addEventListener('mousemove', (e) => moveDrag(e.clientX, e.clientY));
+      window.addEventListener('mouseup', endDrag);
+
+      frame.addEventListener('touchstart', (e) => {
+        if (e.touches.length === 1) startDrag(e.touches[0].clientX, e.touches[0].clientY);
+      }, { passive: true });
+      window.addEventListener('touchmove', (e) => {
+        if (isDraggingPhoto && e.touches.length === 1) moveDrag(e.touches[0].clientX, e.touches[0].clientY);
+      }, { passive: true });
+      window.addEventListener('touchend', endDrag);
+    }
+
+    function applyContactSettings() {
+      const s = getContactSettings();
+      const waMsg = encodeURIComponent('Halo Reizal, saya tertarik konsultasi pembuatan aplikasi/otomasi.');
+      const waHref = `https://wa.me/${s.waNumber}?text=${waMsg}`;
+      document.querySelectorAll('.wa-link').forEach(el => { el.href = waHref; });
+
+      const emailEl = document.getElementById('display-email');
+      if (emailEl) {
+        emailEl.textContent = s.email;
+        emailEl.href = `mailto:${s.email}`;
+      }
+
+      document.querySelectorAll('.cv-link').forEach(el => {
+        el.href = s.cvUrl || 'cv.html';
+        if (/^https?:\/\//i.test(s.cvUrl || '')) {
+          el.target = '_blank';
+          el.rel = 'noopener noreferrer';
+        } else {
+          el.removeAttribute('target');
+        }
+      });
+    }
+
+    function openSettingsModal() {
+      if (!isOwnerUnlocked) return;
+      const s = getContactSettings();
+      const gasInput = document.getElementById('input-gas-url');
+      if (gasInput) gasInput.value = s.gasUrl || '';
+      const waInput = document.getElementById('input-wa');
+      if (waInput) waInput.value = s.waNumber || '';
+      const emailInput = document.getElementById('input-email');
+      if (emailInput) emailInput.value = s.email || '';
+      const cvInput = document.getElementById('input-cv-url');
+      if (cvInput) cvInput.value = s.cvUrl || 'cv.html';
+      const pinInput = document.getElementById('input-owner-pin');
+      if (pinInput) pinInput.value = '';
+      const modal = document.getElementById('settings-modal');
+      if (modal) modal.classList.remove('hidden');
+    }
+
+    function closeSettingsModal() {
+      const modal = document.getElementById('settings-modal');
+      if (modal) modal.classList.add('hidden');
+    }
+
+    // ==========================================
+    // 4. CASE STUDIES RENDER, MODAL & AI PROJECT EDITOR
+    // ==========================================
+    function filterProjects(category) {
+      activeFilterCategory = category;
+      document.querySelectorAll('.filter-btn').forEach(btn => {
+        const isActive = btn.getAttribute('data-filter') === category;
+        btn.className = isActive
+          ? 'filter-btn active px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-900 text-white transition-all'
+          : 'filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white text-slate-600 hover:bg-slate-100 border border-slate-200 transition-all';
+      });
+      renderProjects(category);
+    }
+
+    function renderProjects(category) {
+      const grid = document.getElementById('projects-grid');
+      if (!grid) return;
+      const allProjects = getCaseStudies();
+      const filtered = category === 'all'
+        ? allProjects
+        : allProjects.filter(p => p.category === category);
+
+      grid.innerHTML = filtered.map(p => `
+        <article class="group bg-white rounded-3xl border border-slate-200/80 shadow-xs hover:shadow-xl hover:-translate-y-1 transition-all duration-300 overflow-hidden flex flex-col">
+          <div class="bg-gradient-to-r ${p.accentGradient || 'from-brand-600 to-emerald-600'} px-5 py-3 flex items-center justify-between text-white">
+            <span class="text-[11px] font-mono tracking-wide opacity-95">${p.mockupBadge || p.categoryLabel}</span>
+            <div class="flex items-center gap-1.5">
+              <span class="text-[10px] font-semibold bg-white/20 backdrop-blur-xs px-2.5 py-0.5 rounded-full">${p.mockupMetric || 'Custom App'}</span>
+              ${isOwnerUnlocked ? `
+                <button type="button" onclick="openEditProjectModal('${p.id}')" title="Edit Proyek" class="w-6 h-6 rounded-lg bg-white/20 hover:bg-white/30 text-white flex items-center justify-center text-[11px]">
+                  <i class="fa-solid fa-pen"></i>
+                </button>
+                <button type="button" onclick="deleteProjectById('${p.id}')" title="Hapus Proyek" class="w-6 h-6 rounded-lg bg-rose-500/80 hover:bg-rose-600 text-white flex items-center justify-center text-[11px]">
+                  <i class="fa-solid fa-trash"></i>
+                </button>
+              ` : ''}
+            </div>
+          </div>
+
+          <div class="p-6 flex-1 flex flex-col">
+            <div class="flex items-center gap-3 mb-3">
+              <div class="w-10 h-10 rounded-xl ${p.iconBg || 'bg-brand-50 text-brand-600'} flex items-center justify-center shrink-0">
+                <i class="fa-solid ${p.icon || 'fa-layer-group'}"></i>
+              </div>
+              <span class="text-xs font-semibold text-slate-500">${p.categoryLabel || 'Aplikasi Web'}</span>
+            </div>
+
+            <h3 class="text-lg font-bold text-slate-900 group-hover:text-brand-700 transition-colors mb-2 leading-snug">
+              ${p.title}
+            </h3>
+            <p class="text-sm text-slate-600 leading-relaxed mb-4 flex-1">
+              ${p.summary}
+            </p>
+
+            <div class="flex flex-wrap gap-1.5 mb-5">
+              ${(p.tech || []).map(t => `<span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-600 font-mono text-[11px]">${t}</span>`).join('')}
+            </div>
+
+            <div class="pt-4 border-t border-slate-100 flex items-center justify-between gap-2">
+              <button type="button" onclick="openProjectModal('${p.id}')" class="text-xs sm:text-sm font-bold text-slate-900 hover:text-brand-600 inline-flex items-center gap-1.5 transition-colors">
+                <span>Detail Studi Kasus</span>
+                <i class="fa-solid fa-arrow-up-right-from-square text-[11px]"></i>
+              </button>
+              <a href="#kontak" onclick="prefillInquiry('${p.title.replace(/'/g, "\\'")}')" class="text-xs font-semibold text-brand-600 hover:text-brand-700">
+                Pesan Serupa &rarr;
+              </a>
+            </div>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    function openProjectModal(projectId) {
+      const p = getCaseStudies().find(item => item.id === projectId);
+      if (!p) return;
+      const modal = document.getElementById('project-modal');
+      const body = document.getElementById('project-modal-body');
+      const catEl = document.getElementById('modal-category');
+      if (catEl) catEl.textContent = p.categoryLabel || 'Studi Kasus';
+
+      if (body) {
+        body.innerHTML = `
+          <h3 class="text-xl sm:text-2xl font-extrabold text-slate-900 leading-snug">${p.title}</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">${p.summary}</p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div class="p-4 rounded-2xl bg-rose-50/70 border border-rose-100">
+              <div class="text-xs font-bold text-rose-700 uppercase tracking-wider mb-1">Tantangan Klien</div>
+              <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">${p.problem}</p>
+            </div>
+            <div class="p-4 rounded-2xl bg-emerald-50/70 border border-emerald-100">
+              <div class="text-xs font-bold text-emerald-700 uppercase tracking-wider mb-1">Solusi Teknis</div>
+              <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">${p.solution}</p>
+            </div>
+          </div>
+          <div>
+            <div class="text-xs font-bold text-slate-900 uppercase tracking-wider mb-2">Fitur & Alur Kerja Utama</div>
+            <ul class="space-y-2">
+              ${(p.features || []).map(f => `
+                <li class="flex items-start gap-2.5 text-sm text-slate-700">
+                  <i class="fa-solid fa-circle-check text-brand-600 mt-1 shrink-0"></i>
+                  <span>${f}</span>
+                </li>
+              `).join('')}
+            </ul>
+          </div>
+          <div class="pt-4 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex flex-wrap gap-1.5">
+              ${(p.tech || []).map(t => `<span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 font-mono text-xs">${t}</span>`).join('')}
+            </div>
+            <a href="#kontak" onclick="closeProjectModal(); prefillInquiry('${p.title.replace(/'/g, "\\'")}')" class="px-5 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs sm:text-sm font-bold shadow-sm">
+              Diskusikan Proyek Serupa
+            </a>
+          </div>
+        `;
+      }
+      if (modal) modal.classList.remove('hidden');
+    }
+
+    function closeProjectModal() {
+      const modal = document.getElementById('project-modal');
+      if (modal) modal.classList.add('hidden');
+    }
+
+    function openAddProjectModal() {
+      if (!isOwnerUnlocked) return;
+      document.getElementById('project-editor-heading').textContent = 'Tambah Studi Kasus Portofolio (Dibantu AI)';
+      document.getElementById('edit-project-id').value = '';
+      document.getElementById('ai-project-brief').value = '';
+      document.getElementById('edit-project-category').value = 'bisnis';
+      document.getElementById('edit-project-metric').value = 'Custom Web • Google Sheets';
+      document.getElementById('edit-project-title').value = '';
+      document.getElementById('edit-project-summary').value = '';
+      document.getElementById('edit-project-problem').value = '';
+      document.getElementById('edit-project-solution').value = '';
+      document.getElementById('edit-project-features').value = '';
+      document.getElementById('edit-project-tech').value = 'Google AI Studio, Google Sheets DB, Google Apps Script, Tailwind CSS';
+      document.getElementById('project-editor-modal').classList.remove('hidden');
+    }
+
+    function openEditProjectModal(projectId) {
+      if (!isOwnerUnlocked) return;
+      const p = getCaseStudies().find(item => item.id === projectId);
+      if (!p) return;
+      document.getElementById('project-editor-heading').textContent = 'Edit Studi Kasus Portofolio';
+      document.getElementById('edit-project-id').value = p.id;
+      document.getElementById('ai-project-brief').value = '';
+      document.getElementById('edit-project-category').value = p.category || 'bisnis';
+      document.getElementById('edit-project-metric').value = p.mockupMetric || '';
+      document.getElementById('edit-project-title').value = p.title || '';
+      document.getElementById('edit-project-summary').value = p.summary || '';
+      document.getElementById('edit-project-problem').value = p.problem || '';
+      document.getElementById('edit-project-solution').value = p.solution || '';
+      document.getElementById('edit-project-features').value = (p.features || []).join('\n');
+      document.getElementById('edit-project-tech').value = (p.tech || []).join(', ');
+      document.getElementById('project-editor-modal').classList.remove('hidden');
+    }
+
+    function closeProjectEditorModal() {
+      const modal = document.getElementById('project-editor-modal');
+      if (modal) modal.classList.add('hidden');
+    }
+
+    async function generateProjectWithAI() {
+      const brief = document.getElementById('ai-project-brief').value.trim();
+      if (!brief) {
+        showToast('Tulis gambaran singkat proyek baru Anda terlebih dahulu.', 'error');
+        return;
+      }
+
+      const btn = document.getElementById('ai-generate-project-btn');
+      const originalHtml = btn.innerHTML;
+      btn.disabled = true;
+      btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> <span>Menyusun AI...</span>';
+
+      try {
+        const apiKey = '';
+        const prompt = `Buatkan data studi kasus portofolio web developer freelance (spesialis Google AI Studio, Google Sheets, Apps Script, dan AI Workflow) dalam Bahasa Indonesia berdasarkan ide proyek berikut: "${brief}".
+Balas HANYA dengan JSON valid (tanpa markdown) dengan struktur:
+{
+  "category": "bisnis" atau "ai" atau "edukasi",
+  "metric": "highlight singkat max 3 kata",
+  "title": "Judul proyek profesional",
+  "summary": "Ringkasan 1-2 kalimat",
+  "problem": "Tantangan klien sebelum sistem dibuat",
+  "solution": "Solusi teknis yang dibangun",
+  "features": ["Fitur 1", "Fitur 2", "Fitur 3", "Fitur 4"],
+  "tech": ["Tech 1", "Tech 2", "Tech 3", "Tech 4"]
+}`;
+
+        const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${apiKey}`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            contents: [{ parts: [{ text: prompt }] }],
+            generationConfig: { responseMimeType: 'application/json' }
+          })
+        });
+
+        if (!res.ok) throw new Error('API fallback');
+        const data = await res.json();
+        const rawText = data?.candidates?.[0]?.content?.parts?.[0]?.text || '';
+        const parsed = JSON.parse(rawText);
+
+        document.getElementById('edit-project-category').value = ['bisnis', 'ai', 'edukasi'].includes(parsed.category) ? parsed.category : 'bisnis';
+        document.getElementById('edit-project-metric').value = parsed.metric || 'Auto Sync • Web App';
+        document.getElementById('edit-project-title').value = parsed.title || brief;
+        document.getElementById('edit-project-summary').value = parsed.summary || '';
+        document.getElementById('edit-project-problem').value = parsed.problem || '';
+        document.getElementById('edit-project-solution').value = parsed.solution || '';
+        document.getElementById('edit-project-features').value = Array.isArray(parsed.features) ? parsed.features.join('\n') : '';
+        document.getElementById('edit-project-tech').value = Array.isArray(parsed.tech) ? parsed.tech.join(', ') : 'Google Sheets DB, Apps Script, Tailwind CSS';
+        showToast('Studi kasus berhasil disusun otomatis oleh AI!');
+      } catch (err) {
+        // Smart local fallback generator if API key is empty in static hosting
+        const lower = brief.toLowerCase();
+        const isAi = lower.includes('ai') || lower.includes('video') || lower.includes('konten') || lower.includes('prompt');
+        const isEdu = lower.includes('ujian') || lower.includes('cat') || lower.includes('siswa') || lower.includes('sekolah') || lower.includes('kuis');
+        const cat = isAi ? 'ai' : (isEdu ? 'edukasi' : 'bisnis');
+        const cleanTitle = brief.charAt(0).toUpperCase() + brief.slice(1);
+
+        document.getElementById('edit-project-category').value = cat;
+        document.getElementById('edit-project-metric').value = 'Real-Time Sheets Sync';
+        document.getElementById('edit-project-title').value = cleanTitle;
+        document.getElementById('edit-project-summary').value = `Aplikasi web kustom untuk ${brief.toLowerCase()} yang terintegrasi otomatis dengan Google Sheets dan dapat diakses responsif dari HP maupun desktop.`;
+        document.getElementById('edit-project-problem').value = `Pencatatan dan pengelolaan ${brief.toLowerCase()} masih dilakukan secara manual sehingga rawan selisih data dan memakan waktu rekap.`;
+        document.getElementById('edit-project-solution').value = `Membangun antarmuka web modern berbasis Google AI Studio & Apps Script yang menyimpan, menghitung, dan menampilkan laporan secara real-time di Google Sheets.`;
+        document.getElementById('edit-project-features').value = [
+          'Input & pencarian data cepat dari HP maupun komputer',
+          'Sinkronisasi database otomatis ke Google Sheets',
+          'Dashboard ringkasan & rekap laporan siap cetak/PDF',
+          'Kontrol hak akses Owner Mode dengan keamanan PIN'
+        ].join('\n');
+        document.getElementById('edit-project-tech').value = 'Google AI Studio, Google Sheets DB, Google Apps Script, Tailwind CSS';
+        showToast('Draft studi kasus otomatis berhasil dibuat!');
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = originalHtml;
+      }
+    }
+
+    async function saveProjectFromModal() {
+      const existingId = document.getElementById('edit-project-id').value.trim();
+      const category = document.getElementById('edit-project-category').value;
+      const metric = document.getElementById('edit-project-metric').value.trim() || 'Custom Web App';
+      const title = document.getElementById('edit-project-title').value.trim();
+      const summary = document.getElementById('edit-project-summary').value.trim();
+      const problem = document.getElementById('edit-project-problem').value.trim();
+      const solution = document.getElementById('edit-project-solution').value.trim();
+      const featuresRaw = document.getElementById('edit-project-features').value.trim();
+      const techRaw = document.getElementById('edit-project-tech').value.trim();
+
+      if (!title || !summary) {
+        showToast('Judul dan ringkasan proyek wajib diisi.', 'error');
+        return;
+      }
+
+      const categoryPresets = {
+        bisnis: {
+          categoryLabel: 'Bisnis, POS & Inventori',
+          icon: 'fa-briefcase',
+          iconBg: 'bg-brand-50 text-brand-600',
+          accentGradient: 'from-brand-600 to-emerald-600',
+          mockupBadge: 'Web App • Google Sheets Sync'
+        },
+        ai: {
+          categoryLabel: 'AI & Otomasi Konten',
+          icon: 'fa-wand-magic-sparkles',
+          iconBg: 'bg-purple-50 text-purple-600',
+          accentGradient: 'from-purple-600 to-indigo-600',
+          mockupBadge: 'AI Workflow • Automation'
+        },
+        edukasi: {
+          categoryLabel: 'Edukasi & Simulasi CAT',
+          icon: 'fa-graduation-cap',
+          iconBg: 'bg-blue-50 text-blue-600',
+          accentGradient: 'from-blue-600 to-cyan-600',
+          mockupBadge: 'Interactive Web • Assessment'
+        }
+      };
+
+      const preset = categoryPresets[category] || categoryPresets.bisnis;
+      const features = featuresRaw ? featuresRaw.split('\n').map(s => s.trim()).filter(Boolean) : ['Antarmuka responsif HP & desktop', 'Sinkronisasi Google Sheets'];
+      const tech = techRaw ? techRaw.split(',').map(s => s.trim()).filter(Boolean) : ['Google Sheets DB', 'Google Apps Script'];
+
+      const currentList = getCaseStudies();
+      const newProjectObj = {
+        id: existingId || `proj-${Date.now()}`,
+        category,
+        categoryLabel: preset.categoryLabel,
+        icon: preset.icon,
+        iconBg: preset.iconBg,
+        accentGradient: preset.accentGradient,
+        mockupBadge: preset.mockupBadge,
+        mockupMetric: metric,
+        title,
+        summary,
+        problem: problem || 'Proses manual membutuhkan efisiensi dan pencatatan terpusat.',
+        solution: solution || 'Aplikasi web ringan terintegrasi Google Sheets & Apps Script.',
+        features,
+        tech
+      };
+
+      let updatedList;
+      if (existingId) {
+        updatedList = currentList.map(item => item.id === existingId ? newProjectObj : item);
+      } else {
+        updatedList = [newProjectObj, ...currentList];
+      }
+
+      closeProjectEditorModal();
+      await persistCaseStudies(updatedList, true);
+    }
+
+    async function deleteProjectById(projectId) {
+      if (!isOwnerUnlocked) return;
+      const updatedList = getCaseStudies().filter(item => item.id !== projectId);
+      if (updatedList.length === 0) {
+        showToast('Minimal harus ada 1 proyek di portofolio.', 'error');
+        return;
+      }
+      await persistCaseStudies(updatedList, true);
+    }
+
+    async function resetProjectsToDefault() {
+      if (!isOwnerUnlocked) return;
+      await persistCaseStudies([...DEFAULT_CASE_STUDIES], true);
+      closeProjectEditorModal();
+    }
+
+    // ==========================================
+    // 5. INTERACTIVE SANDBOX DEMOS & UI ACTIONS
+    // ==========================================
+    function switchDemoTab(tab) {
+      const posPanel = document.getElementById('demo-panel-pos');
+      const aiPanel = document.getElementById('demo-panel-ai');
+      const posBtn = document.getElementById('tab-demo-pos');
+      const aiBtn = document.getElementById('tab-demo-ai');
+
+      if (tab === 'pos') {
+        if (posPanel) posPanel.classList.remove('hidden');
+        if (aiPanel) aiPanel.classList.add('hidden');
+        if (posBtn) posBtn.className = 'px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-brand-600 text-white shadow transition-all';
+        if (aiBtn) aiBtn.className = 'px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-300 hover:text-white transition-all';
+      } else {
+        if (posPanel) posPanel.classList.add('hidden');
+        if (aiPanel) aiPanel.classList.remove('hidden');
+        if (aiBtn) aiBtn.className = 'px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-brand-600 text-white shadow transition-all';
+        if (posBtn) posBtn.className = 'px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-300 hover:text-white transition-all';
+      }
+    }
+
+    function initPosDemo() {
+      const listEl = document.getElementById('pos-product-list');
+      if (!listEl) return;
+      listEl.innerHTML = POS_CATALOG.map(item => `
+        <button type="button" onclick="addToPosCart('${item.id}')" class="text-left p-3 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 transition-all flex items-center justify-between gap-2">
+          <div>
+            <div class="text-xs sm:text-sm font-semibold text-white">${item.name}</div>
+            <div class="text-[11px] font-mono text-slate-400">Rp ${item.price.toLocaleString('id-ID')} • Stok: ${item.stock}</div>
+          </div>
+          <span class="w-7 h-7 rounded-lg bg-brand-600/20 text-brand-400 flex items-center justify-center text-xs shrink-0">
+            <i class="fa-solid fa-plus"></i>
+          </span>
+        </button>
+      `).join('');
+      setPosChannel('Offline');
+      renderPosReceipt();
+    }
+
+    function setPosChannel(channel) {
+      selectedChannel = channel;
+      document.querySelectorAll('.channel-btn').forEach(btn => {
+        const active = btn.getAttribute('data-channel') === channel;
+        btn.className = active
+          ? 'channel-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-brand-600 text-white transition-all'
+          : 'channel-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700 transition-all';
+      });
+      renderPosReceipt();
+    }
+
+    function addToPosCart(productId) {
+      const prod = POS_CATALOG.find(p => p.id === productId);
+      if (!prod) return;
+      const existing = posCart.find(c => c.id === productId);
+      if (existing) {
+        if (existing.qty >= prod.stock) {
+          showToast('Stok produk di simulasi sudah maksimal.', 'error');
+          return;
+        }
+        existing.qty += 1;
+      } else {
+        posCart.push({ ...prod, qty: 1 });
+      }
+      renderPosReceipt();
+    }
+
+    function renderPosReceipt() {
+      const chEl = document.getElementById('receipt-channel');
+      const itemsEl = document.getElementById('receipt-items');
+      const totalEl = document.getElementById('receipt-total');
+      if (chEl) chEl.textContent = selectedChannel.toUpperCase();
+
+      if (!itemsEl || !totalEl) return;
+      if (posCart.length === 0) {
+        itemsEl.innerHTML = '<div class="text-slate-400 italic text-center py-4">Pilih produk di sebelah kiri untuk simulasi transaksi...</div>';
+        totalEl.textContent = 'Rp 0';
+        return;
+      }
+
+      let total = 0;
+      itemsEl.innerHTML = posCart.map(item => {
+        const sub = item.price * item.qty;
+        total += sub;
+        return `
+          <div class="flex justify-between items-start gap-2">
+            <div>
+              <div class="font-semibold">${item.name}</div>
+              <div class="text-[11px] text-slate-500">${item.qty} x Rp ${item.price.toLocaleString('id-ID')}</div>
+            </div>
+            <div class="font-bold">Rp ${sub.toLocaleString('id-ID')}</div>
+          </div>
+        `;
+      }).join('');
+      totalEl.textContent = `Rp ${total.toLocaleString('id-ID')}`;
+    }
+
+    function checkoutPosDemo() {
+      if (posCart.length === 0) {
+        showToast('Tambahkan minimal 1 item ke struk terlebih dahulu.', 'error');
+        return;
+      }
+      posCart.forEach(cartItem => {
+        const prod = POS_CATALOG.find(p => p.id === cartItem.id);
+        if (prod) prod.stock = Math.max(0, prod.stock - cartItem.qty);
+      });
+      posCart = [];
+      initPosDemo();
+      showToast(`Transaksi (${selectedChannel}) berhasil dicatat & stok otomatis terpotong!`);
+    }
+
+    function generateFashionPrompt() {
+      const item = document.getElementById('ai-item-name')?.value.trim() || 'Gamis Silk Sage Green';
+      const style = document.getElementById('ai-style-preset')?.value || 'Editorial Studio Minimalis';
+      const cam = document.getElementById('ai-camera-motion')?.value || 'Slow Dolly In + Fabric Sway';
+      const outputEl = document.getElementById('ai-prompt-output');
+      if (!outputEl) return;
+
+      const promptText = `[GOOGLE FLOW 6-8s FASHION VIDEO PROMPT]
+Subject: Indonesian female model wearing ${item}, natural warm skin tone, confident poised posture, accurate fabric drape and intricate weave texture preserved.
+Environment & Lighting: ${style}, soft diffused key light, subtle rim lighting highlighting garment silhouette, clean depth of field (85mm f/1.8).
+Camera & Motion: ${cam}, smooth 24fps cinematic motion, natural gentle breeze catching the hem of ${item}, photorealistic commercial fashion lookbook.`;
+
+      outputEl.textContent = promptText;
+    }
+
+    function copyFashionPrompt() {
+      const outputEl = document.getElementById('ai-prompt-output');
+      if (!outputEl) return;
+      copyTextToClipboard(outputEl.textContent, 'Prompt Google Flow berhasil disalin!');
+    }
+
+    function copyBioText(elementId, label) {
+      const el = document.getElementById(elementId);
+      if (!el) return;
+      copyTextToClipboard(el.textContent.trim(), `${label} berhasil disalin ke clipboard!`);
+    }
+
+    function copyTextToClipboard(text, successMessage) {
+      const temp = document.createElement('textarea');
+      temp.value = text;
+      temp.style.position = 'fixed';
+      temp.style.opacity = '0';
+      document.body.appendChild(temp);
+      temp.select();
+      try {
+        document.execCommand('copy');
+        showToast(successMessage);
+      } catch (e) {
+        showToast('Gagal menyalin teks.', 'error');
+      }
+      document.body.removeChild(temp);
+    }
+
+    function prefillInquiry(projectTitle) {
+      const s = getContactSettings();
+      const msg = encodeURIComponent(`Halo Reizal, saya tertarik membuat aplikasi serupa "${projectTitle}". Boleh diskusi estimasi waktu dan biayanya?`);
+      window.open(`https://wa.me/${s.waNumber}?text=${msg}`, '_blank', 'noopener,noreferrer');
+    }
+
+    // ==========================================
+    // 6. PHOTO UPLOAD, ADJUST MODAL, APPS SCRIPT & EXPORT
+    // ==========================================
+    function handlePhotoUpload(event) {
+      if (!isOwnerUnlocked) return;
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        const img = new Image();
+        img.onload = () => {
+          const canvas = document.createElement('canvas');
+          const maxSize = 600;
+          let w = img.width;
+          let h = img.height;
+          if (w > h && w > maxSize) {
+            h = Math.round((h * maxSize) / w);
+            w = maxSize;
+          } else if (h >= w && h > maxSize) {
+            w = Math.round((w * maxSize) / h);
+            h = maxSize;
+          }
+          canvas.width = w;
+          canvas.height = h;
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, w, h);
+          const compressedDataUrl = canvas.toDataURL('image/jpeg', 0.85);
+
+          localStorage.setItem('reizal_profile_photo', compressedDataUrl);
+          currentPhotoTransform = { x: 0, y: 0, zoom: 1 };
+          localStorage.setItem('reizal_profile_transform', JSON.stringify(currentPhotoTransform));
+          loadProfilePhoto();
+          openPhotoAdjustModal();
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function openPhotoAdjustModal() {
+      if (!isOwnerUnlocked) return;
+      const dataUrl = getActivePhotoDataUrl();
+      if (!dataUrl) {
+        showToast('Unggah foto profil terlebih dahulu.', 'error');
+        return;
+      }
+      const preview = document.getElementById('photo-adjust-preview');
+      if (preview) {
+        preview.src = dataUrl;
+        applyPhotoTransformToImg(preview, currentPhotoTransform);
+      }
+      syncAdjustSlidersWithState();
+      const modal = document.getElementById('photo-adjust-modal');
+      if (modal) modal.classList.remove('hidden');
+    }
+
+    function closePhotoAdjustModal() {
+      const modal = document.getElementById('photo-adjust-modal');
+      if (modal) modal.classList.add('hidden');
+    }
+
+    function syncAdjustSlidersWithState() {
+      const zoomSlider = document.getElementById('slider-photo-zoom');
+      const xSlider = document.getElementById('slider-photo-x');
+      const ySlider = document.getElementById('slider-photo-y');
+      const zoomVal = document.getElementById('photo-zoom-val');
+      const xVal = document.getElementById('photo-x-val');
+      const yVal = document.getElementById('photo-y-val');
+
+      if (zoomSlider) zoomSlider.value = currentPhotoTransform.zoom || 1;
+      if (xSlider) xSlider.value = Math.round(currentPhotoTransform.x || 0);
+      if (ySlider) ySlider.value = Math.round(currentPhotoTransform.y || 0);
+      if (zoomVal) zoomVal.textContent = `${Number(currentPhotoTransform.zoom || 1).toFixed(2)}x`;
+      if (xVal) xVal.textContent = `${Math.round(currentPhotoTransform.x || 0)}%`;
+      if (yVal) yVal.textContent = `${Math.round(currentPhotoTransform.y || 0)}%`;
+    }
+
+    function updatePhotoAdjustFromSlider() {
+      const zoom = parseFloat(document.getElementById('slider-photo-zoom')?.value || '1');
+      const x = parseFloat(document.getElementById('slider-photo-x')?.value || '0');
+      const y = parseFloat(document.getElementById('slider-photo-y')?.value || '0');
+      currentPhotoTransform = { x, y, zoom };
+      syncAdjustSlidersWithState();
+      applyPhotoTransformToImg(document.getElementById('photo-adjust-preview'), currentPhotoTransform);
+    }
+
+    function resetPhotoTransform() {
+      currentPhotoTransform = { x: 0, y: 0, zoom: 1 };
+      syncAdjustSlidersWithState();
+      applyPhotoTransformToImg(document.getElementById('photo-adjust-preview'), currentPhotoTransform);
+    }
+
+    function openAppsScriptModal() {
+      const modal = document.getElementById('apps-script-modal');
+      if (modal) modal.classList.remove('hidden');
+    }
+
+    function closeAppsScriptModal() {
+      const modal = document.getElementById('apps-script-modal');
+      if (modal) modal.classList.add('hidden');
+    }
+
+    function copyAppsScriptCode() {
+      const codeEl = document.getElementById('apps-script-code');
+      if (!codeEl) return;
+      copyTextToClipboard(codeEl.textContent, 'Kode Google Apps Script berhasil disalin!');
+    }
+
+    function exportPublishReadyHtml() {
+      if (!isOwnerUnlocked) return;
+      const settings = getContactSettings();
+      const bakedPayload = {
+        gasUrl: settings.gasUrl || '',
+        waNumber: settings.waNumber || '6281234567890',
+        email: settings.email || 'reizal.ubaidillah@email.com',
+        cvUrl: settings.cvUrl || 'cv.html',
+        ownerPin: settings.ownerPin || 'Reikkbe98',
+        photoDataUrl: getActivePhotoDataUrl() || '',
+        photoTransform: getSavedPhotoTransform(),
+        projects: getCaseStudies()
+      };
+
+      const cloneDoc = document.documentElement.cloneNode(true);
+      cloneDoc.querySelectorAll('.owner-only').forEach(el => el.classList.add('hidden'));
+      const toolbar = cloneDoc.querySelector('#owner-toolbar');
+      if (toolbar) toolbar.classList.add('hidden');
+
+      let htmlString = '<!DOCTYPE html>\n' + cloneDoc.outerHTML;
+      const bakedRegex = /\/\* BAKED_DEFAULTS_START \*\/[\s\S]*?\/\* BAKED_DEFAULTS_END \*\//;
+      const replacement = `/* BAKED_DEFAULTS_START */\n    const BAKED_CONFIG = ${JSON.stringify(bakedPayload, null, 2)};\n    /* BAKED_DEFAULTS_END */`;
+      htmlString = htmlString.replace(bakedRegex, replacement);
+
+      const blob = new Blob([htmlString], { type: 'text/html;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'index.html';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('File index.html siap publish berhasil diunduh!');
+    }
+  </script>
 </body>
 </html>
