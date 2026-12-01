@@ -478,6 +478,9 @@
     <button onclick="openSettingsModal()" class="px-2.5 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-medium transition-colors flex items-center gap-1.5">
       <i class="fa-solid fa-sliders text-brand-400"></i> <span>Kontak &amp; Sheets</span>
     </button>
+    <button onclick="syncFromGoogleSheet(true)" class="px-2.5 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-emerald-300 font-medium transition-colors flex items-center gap-1.5">
+      <i class="fa-solid fa-rotate"></i> <span>Sync</span>
+    </button>
     <button onclick="exportPublishReadyHtml()" class="px-2.5 py-1.5 rounded-xl bg-brand-600 hover:bg-brand-500 text-white font-bold transition-colors flex items-center gap-1.5">
       <i class="fa-solid fa-download"></i> <span>Export Siap Publish</span>
     </button>
@@ -985,9 +988,11 @@ function doPost(e) {
     // ==========================================
     // 3. CLOUD SYNC (GOOGLE SHEETS + APPS SCRIPT), PHOTO FRAMING & OWNER MODE
     // ==========================================
+    const DEFAULT_GAS_URL = 'https://script.google.com/macros/s/AKfycbzoCzHO6hpvZQNB6dgpULFf-F3ufPQU5LhfYOnr-vmLzzUCTRzHqTYHQr1zie3JjurTTg/exec';
+
     // /* BAKED_DEFAULTS_START */
     const BAKED_CONFIG = {
-      gasUrl: '',
+      gasUrl: DEFAULT_GAS_URL,
       waNumber: '6281234567890',
       email: 'reizal.ubaidillah@email.com',
       cvUrl: 'cv.html',
@@ -1136,10 +1141,15 @@ function doPost(e) {
       try {
         const raw = localStorage.getItem('reizal_portfolio_settings');
         if (raw) {
-          return { ...BAKED_CONFIG, ...JSON.parse(raw) };
+          const parsed = JSON.parse(raw);
+          return {
+            ...BAKED_CONFIG,
+            ...parsed,
+            gasUrl: parsed.gasUrl || BAKED_CONFIG.gasUrl || DEFAULT_GAS_URL
+          };
         }
       } catch (e) {}
-      return { ...BAKED_CONFIG };
+      return { ...BAKED_CONFIG, gasUrl: BAKED_CONFIG.gasUrl || DEFAULT_GAS_URL };
     }
 
     function getSavedPhotoTransform() {
@@ -1946,7 +1956,7 @@ Camera & Motion: ${cam}, smooth 24fps cinematic motion, natural gentle breeze ca
       if (!isOwnerUnlocked) return;
       const settings = getContactSettings();
       const bakedPayload = {
-        gasUrl: settings.gasUrl || '',
+        gasUrl: settings.gasUrl || DEFAULT_GAS_URL,
         waNumber: settings.waNumber || '6281234567890',
         email: settings.email || 'reizal.ubaidillah@email.com',
         cvUrl: settings.cvUrl || 'cv.html',
